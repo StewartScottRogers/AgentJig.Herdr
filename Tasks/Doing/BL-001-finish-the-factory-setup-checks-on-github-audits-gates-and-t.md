@@ -25,6 +25,8 @@ The setup script gave rules, messages, start script and board only.
 
 ## Notes
 
+The live board is published; the audits named in the title are BL-003. Neither is in the criteria above.
+
 ## Log
 
 - 2027-01-01: Created.

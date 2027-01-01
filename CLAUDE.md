@@ -38,5 +38,13 @@ line, never take its host down.
 - No build or image pull with under 20 GB free on C:, and stop under 15 GB.
 - Never delete with a wildcard or a variable. Name each file.
 
+## Gates
+A change goes to `master` only when these pass, here and in GitHub's `Check` workflow (`.github/workflows/check.yml`):
+- `pwsh .claude/skills/task-board/task-board.ps1 check`
+- `pwsh .claude/skills/task-board/Test-TaskBoard.ps1`
+- the tests of what changed. A new test is added to the workflow with the code it tests.
+
+After a push, look at the run (`gh run watch`). A red run is fixed before anything else.
+
 ## Task board
 Work is tracked under `Tasks/`. Read `.claude/skills/task-board/SKILL.md` before creating, moving or editing a task.

@@ -1,0 +1,30 @@
+# The checks a change must pass (CLAUDE.md, Gates), after every push to master and on every pull request.
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+# A pull request can come from anybody, so its code gets no right to change anything here.
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Board and tests
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check the task board
+        shell: pwsh
+        run: .claude/skills/task-board/task-board.ps1 check
+
+      - name: Test the task board script
+        shell: pwsh
+        run: .claude/skills/task-board/Test-TaskBoard.ps1
