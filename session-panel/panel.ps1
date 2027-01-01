@@ -3,7 +3,8 @@
 param([int] $TimeoutSeconds = 15)
 $ErrorActionPreference = 'Stop'
 
-$factory = Join-Path $env:LOCALAPPDATA 'darkfactory'
+$local = if ($env:LOCALAPPDATA) { $env:LOCALAPPDATA } else { Join-Path $HOME '.local/share' }
+$factory = Join-Path $local 'darkfactory'
 $state = if ($env:HERDR_PLUGIN_STATE_DIR) { $env:HERDR_PLUGIN_STATE_DIR } else { Join-Path $factory 'session-panel' }
 $failures = Join-Path $state 'failures'
 $allOff = Join-Path $factory 'tools-off'

@@ -42,7 +42,8 @@ herdr plugin unlink agentjig.session-panel      # removed; the files stay
 ```
 
 Creating the file `%LOCALAPPDATA%\darkfactory\tools-off` makes the panel say it is off line without asking herdr
-anything. It is meant as the one switch for all our tools; this is the first tool that reads it.
+anything. It is the one switch for all our tools (ohreallymedia `Standards/Compatibility.md`, point 3). Without
+`LOCALAPPDATA` the file is `~/.local/share/darkfactory/tools-off`.
 
 ## If something is wrong
 
@@ -60,7 +61,7 @@ deleted.
 | `plugin enable` | `plugin list` showed it enabled again |
 | The `tools-off` file made, `panel.ps1` run, the file deleted | Off line, `switched off`; then listed the sessions again |
 | `plugin unlink`, then `plugin list` | `No plugins installed.` |
-| `tests/Test-SessionPanel.ps1` | 18 checks passed, against a pretend herdr with faults injected |
+| `tests/Test-SessionPanel.ps1` | 19 checks passed, against a pretend herdr with faults injected |
 
 Not tried: other versions of herdr (the compatibility standard asks for the two before the current one), Linux and
 macOS, `herdr plugin install` from GitHub, and a key bound to the action. Nothing is released.

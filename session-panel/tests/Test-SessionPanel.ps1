@@ -97,4 +97,12 @@ $count = @(Get-Content $calls).Count
 $out = Invoke-Panel 'ok'
 Assert 'the switch for all our tools turns it off' ($out -match 'switched off' -and @(Get-Content $calls).Count -eq $count -and $code -eq 0) $out
 
+$env:LOCALAPPDATA = $null
+$env:USERPROFILE = "$place/home"
+New-Item -ItemType Directory -Force "$place/home/.local/share/darkfactory" | Out-Null
+Set-Content "$place/home/.local/share/darkfactory/tools-off" ''
+$count = @(Get-Content $calls).Count
+$out = Invoke-Panel 'ok'
+Assert 'without LOCALAPPDATA the switch under the home folder is read' ($out -match 'switched off' -and @(Get-Content $calls).Count -eq $count -and $code -eq 0) $out
+
 "Test-SessionPanel.ps1: $passed checks passed. Left in $place"
