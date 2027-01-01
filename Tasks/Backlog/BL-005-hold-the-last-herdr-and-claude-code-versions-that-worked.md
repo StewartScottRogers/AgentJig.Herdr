@@ -1,0 +1,30 @@
+---
+id: BL-005
+title: Hold the last herdr and Claude Code versions that worked
+priority: Normal
+assignee: Claude
+depends-on: [BL-004]
+touches: []
+created: 2027-01-01
+completed:
+---
+# BL-005: Hold the last herdr and Claude Code versions that worked
+
+## Goal
+
+The factory keeps the last herdr and Claude Code versions that passed our checks.
+
+## Context
+
+Item 4 of the Engineering Manager's order of work (AgentJig Plan/order-of-work.md, 2027-01-01). Point 7 of the compatibility standard. A change to a start script in another repository is rolled out by the Chief of Staff: tell the Engineering Manager first.
+
+## Acceptance criteria
+
+- [ ] With a newer version that fails the checks, the last one that passed is still the one used, shown by a test.
+- [ ] The Engineering Manager was told before any change reaching another repository.
+
+## Notes
+
+## Log
+
+- 2027-01-01: Created.

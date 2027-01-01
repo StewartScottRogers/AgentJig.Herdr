@@ -51,6 +51,12 @@ The panel says `Session panel is off line:` and why, and ends normally. It gives
 failures in a row it stops trying until the plugin's files or herdr change, or the `failures` file it names is
 deleted.
 
+## Real use
+
+Each use for real work, not a test: the date and who.
+
+None recorded yet.
+
 ## Tried on
 
 | What | Result (2027-01-01, Windows 11, herdr 0.9.5) |
