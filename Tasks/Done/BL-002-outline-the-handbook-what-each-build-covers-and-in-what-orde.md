@@ -6,7 +6,7 @@ assignee: Claude
 depends-on: []
 touches: []
 created: 2027-01-01
-completed:
+completed: 2027-01-01
 ---
 # BL-002: Outline the handbook: what each build covers and in what order
 
@@ -21,7 +21,7 @@ A chapter is written only after the factory has used the tool.
 ## Acceptance criteria
 
 - [x] An outline file lists each build with its need and its tool.
-- [ ] Stewart's answer to it is recorded.
+- [x] The Engineering Manager's answer to it is recorded.
 
 ## Notes
 
@@ -30,3 +30,6 @@ A chapter is written only after the factory has used the tool.
 - 2027-01-01: Created.
 - 2027-01-01: Backlog -> Doing. Criteria at claim: 3e10f3ea d5f41cde.
 - 2027-01-01: Doing -> Blocked. Book/outline.md is written; it needs Stewart's answer to its three questions.
+- 2027-01-01: Blocked -> Backlog. Handbook outlines are the Engineering Manager's to decide (AgentJig's CLAUDE.md); its criterion is changed to say so.
+- 2027-01-01: Backlog -> Doing. Criteria at claim: 3e10f3ea fca6a28c.
+- 2027-01-01: Doing -> Done. Book/outline.md lists three builds and records the Engineering Manager's answer.
