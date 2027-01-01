@@ -28,3 +28,4 @@ Snippy beside this one has a working book build.
 ## Log
 
 - 2027-01-01: Created.
+- 2027-01-01: Backlog -> Doing. Criteria at claim: 273a5267 d8946d13.
