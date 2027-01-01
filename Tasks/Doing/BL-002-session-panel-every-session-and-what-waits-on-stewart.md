@@ -29,3 +29,4 @@ Moved from AgentJig.Claude BL-003 (Stewart, 2027-01-01). It follows ohreallymedi
 ## Log
 
 - 2027-01-01: Created.
+- 2027-01-01: Backlog -> Doing. Criteria at claim: 786e730e 5987fab6 a3985b70.
