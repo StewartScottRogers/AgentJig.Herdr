@@ -5,6 +5,5 @@
 | Relation | Repository | Branch | Address | Copy to |
 |---|---|---|---|---|
 | self | AgentJiggy.Herdr | master | https://github.com/StewartScottRogers/AgentJiggy.Herdr.git |  |
-| parent | AgentJig | master | https://github.com/StewartScottRogers/AgentJig.git |  |
-| ancestor | ohreallymedia | main | https://github.com/StewartScottRogers/ohreallymedia.git |  |
+| parent | ohreallymedia | main | https://github.com/StewartScottRogers/ohreallymedia.git |  |
 | sibling | AgentJig.Herdr | master | https://github.com/StewartScottRogers/AgentJig.Herdr.git |  |

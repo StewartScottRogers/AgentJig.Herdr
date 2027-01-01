@@ -10,3 +10,6 @@ license the book on other terms.
 
 EXAMPLE CODE. Every file written for the reader to build or run is licensed under the Apache License, Version 2.0;
 see LICENSE-CODE.txt.
+
+THE MARK. The Piggy drawing and the cover (Book/images/cover.svg) are the book's and the imprint's marks, copyright
+Stewart Rogers, all rights reserved; they are not covered by the Creative Commons licence above.
