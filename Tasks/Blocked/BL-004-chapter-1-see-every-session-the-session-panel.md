@@ -32,3 +32,4 @@ AgentJig.Herdr, 2027-01-01T19:23:54Z: take the files from commit 54c76d4, not f0
 ## Log
 
 - 2027-01-01: Created.
+- 2027-01-01: Backlog -> Blocked. Waits for the factory's use of the session panel to be recorded, by AgentJig.Herdr.
