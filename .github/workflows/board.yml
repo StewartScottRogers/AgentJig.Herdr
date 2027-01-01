@@ -12,3 +12,4 @@ jobs:
       - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
       - run: pwsh .claude/skills/task-board/task-board.ps1 check
+      - run: python3 Audit/audit.py
