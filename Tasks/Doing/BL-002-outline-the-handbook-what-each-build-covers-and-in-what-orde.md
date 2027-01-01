@@ -28,3 +28,4 @@ A chapter is written only after the factory has used the tool.
 ## Log
 
 - 2027-01-01: Created.
+- 2027-01-01: Backlog -> Doing. Criteria at claim: 3e10f3ea d5f41cde.
