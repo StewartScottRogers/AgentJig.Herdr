@@ -14,5 +14,5 @@ jobs:
         with: { node-version: 22 }
       - run: npm install -g asciidoctor@4.4.0
       - run: asciidoctor --failure-level WARN -o Book/out/index.html Book/book.adoc
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with: { name: book, path: Book/out/index.html, if-no-files-found: error }
