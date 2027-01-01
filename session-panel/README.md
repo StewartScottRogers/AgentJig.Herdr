@@ -58,6 +58,7 @@ deleted.
 | `plugin link`, `plugin action invoke open` | The panel opened in a split pane and showed the list |
 | `plugin disable`, then invoke and `pane open` | Both refused: `plugin_disabled` |
 | `plugin enable` | `plugin list` showed it enabled again |
+| The `tools-off` file made, `panel.ps1` run, the file deleted | Off line, `switched off`; then listed the sessions again |
 | `plugin unlink`, then `plugin list` | `No plugins installed.` |
 | `tests/Test-SessionPanel.ps1` | 18 checks passed, against a pretend herdr with faults injected |
 
