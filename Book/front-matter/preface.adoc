@@ -1,0 +1,8 @@
+// Copyright (c) 2027 Stewart Rogers. Prose CC BY-ND 4.0. See ../../LICENSE.txt.
+[preface]
+== Preface
+
+This handbook is about AgentJig.Herdr, a set of tools that extend herdr.
+
+It has no chapters yet. A chapter is written only after its tool has been used in earnest,
+and every example printed in it has been run.

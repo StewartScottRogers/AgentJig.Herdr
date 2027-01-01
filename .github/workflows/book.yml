@@ -1,0 +1,18 @@
+name: Book
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm install -g asciidoctor@4.4.0
+      - run: asciidoctor --failure-level WARN -o Book/out/index.html Book/book.adoc
+      - uses: actions/upload-artifact@v5
+        with: { name: book, path: Book/out/index.html, if-no-files-found: error }
