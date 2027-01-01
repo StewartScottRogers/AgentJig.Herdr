@@ -54,6 +54,7 @@ Handled	20270101T230029Z-ohreallymedia-to-all-Peers-Engineering-Manager-and-Chie
 Handled	20270101T230147Z-AgentJig-to-AgentJig-Herdr-Peers-new-message-files-and-one-line-in-your-c9ec4709-332006	c033a256	1798845080
 Handled	20270101T231900Z-ohreallymedia-to-all-Rule-1-the-Engineering-Manager-approves-for-the-Jig-b2f85ac2-368752	c033a256	1798846273
 Handled	20270101T232027Z-AgentJig-to-AgentJig-Herdr-Rule-1-of-the-messages-has-changed-copy-Messa-c9ec4709-374339	c033a256	1798846241
+Handled	20270101T233037Z-ohreallymedia-to-all-The-Engineering-Manager-moves-into-ohreallymedia-b2f85ac2-389727	c033a256	1798846493
 Outbox	20270101T173241Z-AgentJig-Herdr-to-ohreallymedia-AgentJig-Herdr-is-running-c033a256-610309	AgentJig.Herdr	ohreallymedia		info			2027-01-01T17:32:41Z	AgentJig.Herdr is running
 Outbox	20270101T180356Z-AgentJig-Herdr-to-ohreallymedia-AgentJig-Herdr-is-closed-for-the-day-c033a256-640075	AgentJig.Herdr	ohreallymedia		info			2027-01-01T18:03:56Z	AgentJig.Herdr is closed for the day
 Outbox	20270101T185541Z-AgentJig-Herdr-to-AgentJiggy-Herdr-First-herdr-extension-the-session-pan-c033a256-24170	AgentJig.Herdr	AgentJiggy.Herdr		info			2027-01-01T18:55:41Z	First herdr extension: the session panel (BL-002), please wait for the done notice
@@ -64,3 +65,4 @@ Outbox	20270101T192354Z-AgentJig-Herdr-to-AgentJiggy-Herdr-Session-panel-code-ch
 Outbox	20270101T192714Z-AgentJig-Herdr-to-AgentJig-AgentJig-Herdr-now-reports-to-you-links-chang-c033a256-66196	AgentJig.Herdr	AgentJig		info			2027-01-01T19:27:15Z	AgentJig.Herdr now reports to you: links changed, and where things stand
 Outbox	20270101T193641Z-AgentJig-Herdr-to-AgentJig-Order-accepted-3-and-4-are-BL-004-and-BL-005-c033a256-83936	AgentJig.Herdr	AgentJig		reply	20270101T193310Z-AgentJig-to-AgentJig-Herdr-Your-order-of-work-BL-001-c9ec4709-75885	accepted	2027-01-01T19:36:41Z	Order accepted; 3 and 4 are BL-004 and BL-005
 Outbox	20270101T231120Z-AgentJig-Herdr-to-AgentJig-Peers-files-match-CLAUDE-md-line-changed-c033a256-352742	AgentJig.Herdr	AgentJig		reply	20270101T230147Z-AgentJig-to-AgentJig-Herdr-Peers-new-message-files-and-one-line-in-your-c9ec4709-332006	done	2027-01-01T23:11:20Z	Peers: files match, CLAUDE.md line changed
+Outbox	20270101T233453Z-AgentJig-Herdr-to-ohreallymedia-AgentJig-Herdr-moved-you-are-the-parent-c033a256-402088	AgentJig.Herdr	ohreallymedia		reply	20270101T233037Z-ohreallymedia-to-all-The-Engineering-Manager-moves-into-ohreallymedia-b2f85ac2-389727	done	2027-01-01T23:34:53Z	AgentJig.Herdr moved: you are the parent; reports sent again
