@@ -28,3 +28,4 @@ BL-001's title named both and no criterion covered them. Tasks/README.md links t
 ## Log
 
 - 2027-01-01: Created.
+- 2027-01-01: Backlog -> Doing. Criteria at claim: b31a8df4 bf5798e1.
