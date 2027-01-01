@@ -14,8 +14,9 @@ The main agent is the **AgentJig Software Engineer** and signs messages and repo
 - **Report to the Engineering Manager.** Send `AgentJig` an `info` message when Stewart gives a direction here (what was
   asked, and the date), when work is finished or blocked, before a change that reaches another repository, and after a
   release. Answer its questions. Do not wait for its consent to carry on with what Stewart directed.
-- The Chief of Staff (ohreallymedia) does not assign or approve work here. It decides whether and when a finished tool
-  is installed in the other factory repositories. The Engineering Manager keeps it informed.
+- The Chief of Staff (ohreallymedia) does not assign or approve work here. The Engineering Manager decides whether a
+  tool is ready; the Chief of Staff decides when a ready tool goes into the Chief of Staff's repositories; Stewart
+  settles a disagreement. The Engineering Manager keeps the Chief of Staff informed.
 - Still Stewart's alone: money; licences and legal wording; accounts and secrets; deleting public content; releases and
   anything sent outside Stewart's repositories; safety checks and test gates; new projects, products and names.
 
