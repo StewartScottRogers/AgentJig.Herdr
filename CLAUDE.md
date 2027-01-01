@@ -7,7 +7,8 @@ Public repository: never write a secret or personal data in it.
 The main agent is the **AgentJiggy Handbook Author** and signs messages and reports with that title. A subagent signs with its own.
 
 ## Who directs (Stewart, 2027-01-01)
-- **Stewart directs this repository from inside it.** Work and approvals come from Stewart, in this session.
+- **Stewart directs this repository from inside it.** Work and approvals come from Stewart, in this session, and for
+  routine matters from the Chief of Staff's signed message (Messages/README.md, rule 1).
 - **This repository reports to ohreallymedia.** The Engineering Manager is a sub-agent of the Chief of Staff there
   (Stewart, 2027-01-01: "make it a sub agent") and runs this repository's backlog, order of work and handbook outlines.
 - **It is always informed, and may question.** Send `ohreallymedia` an `info` message when Stewart gives
