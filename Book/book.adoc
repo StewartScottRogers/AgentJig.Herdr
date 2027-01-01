@@ -4,6 +4,9 @@ include::identity.adoc[]
 :doctype: book
 :toc: left
 :sectnums:
+:data-uri:
+
+image::images/cover.svg[The cover of AgentJiggy: A Toolsmith's Handbook for herdr,600]
 
 {publisher}. {copyright-line} The prose is under CC BY-ND 4.0; the example code is under Apache 2.0.
 
