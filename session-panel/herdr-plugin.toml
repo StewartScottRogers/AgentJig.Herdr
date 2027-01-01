@@ -1,0 +1,17 @@
+id = "agentjig.session-panel"
+name = "Session panel"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+description = "Every agent session with its state, and what waits on Stewart. Reads only."
+platforms = ["windows"]
+
+[[panes]]
+id = "panel"
+title = "Session panel"
+placement = "split"
+command = ["pwsh", "-NoProfile", "-File", "panel.ps1"]
+
+[[actions]]
+id = "open"
+title = "Open the session panel"
+command = ["pwsh", "-NoProfile", "-File", "open.ps1"]

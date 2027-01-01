@@ -1,0 +1,65 @@
+# Session panel
+
+A herdr plugin that shows every agent session with its state, and what waits on Stewart.
+
+```
+Sessions: 2
+  blocked  w1:p1   claude   demo
+  idle     w2:p1   claude   demo
+
+Waiting on Stewart: 2
+  session  w1:p1 in C:\repos\demo is blocked on a question or an approval
+  task     demo BL-001 (Blocked) Title of BL-001
+```
+
+(The layout, with made-up names.)
+
+## What counts as waiting
+
+- A session that herdr reports as `blocked`.
+- A task with `assignee: Stewart` in `Tasks/Doing`, `Tasks/Blocked` or `Tasks/Backlog` of a session's folder.
+
+A question that an agent asks in plain text and then sits `idle` or `done` on is **not** seen. A repository with no
+session running is not looked at. Panes without an agent are not listed.
+
+## Using it
+
+Needs herdr on Windows and PowerShell 7 (`pwsh`). From the root of a checkout of this repository:
+
+```
+herdr plugin link "<full path of the checkout>\session-panel"
+herdr plugin action invoke open --plugin agentjig.session-panel
+```
+
+The panel opens beside the focused pane and takes the focus. Press any key to close it. Without linking anything,
+`pwsh -File session-panel/panel.ps1` prints the same in the current terminal.
+
+## Turning it off, and removing it
+
+```
+herdr plugin disable agentjig.session-panel     # off; "enable" turns it on again
+herdr plugin unlink agentjig.session-panel      # removed; the files stay
+```
+
+Creating the file `%LOCALAPPDATA%\darkfactory\tools-off` makes the panel say it is off line without asking herdr
+anything. It is meant as the one switch for all our tools; this is the first tool that reads it.
+
+## If something is wrong
+
+The panel says `Session panel is off line:` and why, and ends normally. It gives herdr 15 seconds. After three
+failures in a row it stops trying until the plugin's files or herdr change, or the `failures` file it names is
+deleted.
+
+## Tried on
+
+| What | Result (2027-01-01, Windows 11, herdr 0.9.5) |
+|---|---|
+| `pwsh -File session-panel/panel.ps1` | Listed the 14 sessions then running, and 3 tasks waiting |
+| `plugin link`, `plugin action invoke open` | The panel opened in a split pane and showed the list |
+| `plugin disable`, then invoke and `pane open` | Both refused: `plugin_disabled` |
+| `plugin enable` | `plugin list` showed it enabled again |
+| `plugin unlink`, then `plugin list` | `No plugins installed.` |
+| `tests/Test-SessionPanel.ps1` | 18 checks passed, against a pretend herdr with faults injected |
+
+Not tried: other versions of herdr (the compatibility standard asks for the two before the current one), Linux and
+macOS, `herdr plugin install` from GitHub, and a key bound to the action. Nothing is released.
