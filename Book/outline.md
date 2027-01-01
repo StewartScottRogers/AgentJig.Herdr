@@ -9,7 +9,7 @@ taking herdr down.
 
 | # | Build | Need | Tool | Where it stands on 2027-01-01 |
 |---|---|---|---|---|
-| 1 | See every session | Many sessions run at once, and finding what waits on Stewart means opening each one | Session panel, the herdr plugin `agentjig.session-panel` (AgentJig.Herdr, BL-002) | Being built; linked on the factory computer; no run results sent yet |
+| 1 | See every session | Many sessions run at once, and finding what waits on Stewart means opening each one | Session panel, the herdr plugin `agentjig.session-panel` (AgentJig.Herdr, BL-002) | Tried once on herdr 0.9.5 (commit f0d6202), with its off switch and removal; not yet used day to day, not released |
 | 2 | Be told when something waits | A panel helps only while somebody looks at it | A notification when a session starts waiting | Not planned on any board |
 | 3 | Start everything after a reboot | Each repository's session has to be started and its questions answered | The factory's start scripts | They exist and are used; they are not in AgentJig.Herdr |
 | 4 | Stop without losing work | Closing sessions by hand can leave work that is only on one computer | The factory's close and panic stop | They exist in ohreallymedia; no run of them has been checked for this outline |

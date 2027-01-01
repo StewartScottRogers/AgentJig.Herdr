@@ -1,0 +1,32 @@
+---
+id: BL-004
+title: Chapter 1: see every session (the session panel)
+priority: Normal
+assignee: Claude
+depends-on: [BL-002]
+touches: []
+created: 2027-01-01
+completed:
+---
+# BL-004: Chapter 1: see every session (the session panel)
+
+## Goal
+
+The handbook has a chapter a reader can rebuild the session panel from.
+
+## Context
+
+Start from AgentJig.Herdr's session-panel/ and its message of 2027-01-01T19:11:06Z with the commands and output (commit f0d6202). It had then only been tried, not used. CLAUDE.md asks for use first: confirm it before writing. Print no session names, home paths or board text that should not be public.
+
+## Acceptance criteria
+
+- [ ] The log records that the factory has used the panel, with the date and who said so.
+- [ ] Every command printed in the chapter was run, and the log names the commit and herdr version.
+- [ ] The chapter shows the off switch, the removal step and the off-line behaviour.
+- [ ] The book build passes with the chapter in it.
+
+## Notes
+
+## Log
+
+- 2027-01-01: Created.
