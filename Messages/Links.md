@@ -1,0 +1,9 @@
+# Who AgentJig.Herdr exchanges messages with
+
+`messages.sh` reads this table. The rules are in [README.md](README.md).
+
+| Relation | Repository | Branch | Address | Copy to |
+|---|---|---|---|---|
+| self | AgentJig.Herdr | master | https://github.com/StewartScottRogers/AgentJig.Herdr.git |  |
+| parent | ohreallymedia | main | https://github.com/StewartScottRogers/ohreallymedia.git |  |
+| sibling | AgentJiggy.Herdr | master | https://github.com/StewartScottRogers/AgentJiggy.Herdr.git |  |
