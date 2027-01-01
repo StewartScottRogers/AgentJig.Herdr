@@ -12,15 +12,16 @@ completed:
 
 ## Goal
 
-<!-- One sentence: what is true once this task is done. -->
+The repository is audited and its board is published like the other factory repositories'.
 
 ## Context
 
-<!-- Why it matters, and where to start. -->
+BL-001's title named both and no criterion covered them. Tasks/README.md links to a live board that does not exist yet (GitHub Pages is off). Publishing a site is Stewart's to allow. Start from Snippy.
 
 ## Acceptance criteria
 
-- [ ] <!-- Something another person can check in the repository without asking a question. -->
+- [ ] The address in Tasks/README.md shows the board, or the link is removed with Stewart's answer recorded.
+- [ ] A command named in README.md runs the audits and passes.
 
 ## Notes
 

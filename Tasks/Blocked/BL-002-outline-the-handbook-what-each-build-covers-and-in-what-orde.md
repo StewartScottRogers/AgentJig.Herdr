@@ -20,7 +20,7 @@ A chapter is written only after the factory has used the tool.
 
 ## Acceptance criteria
 
-- [ ] An outline file lists each build with its need and its tool.
+- [x] An outline file lists each build with its need and its tool.
 - [ ] Stewart's answer to it is recorded.
 
 ## Notes
@@ -29,3 +29,4 @@ A chapter is written only after the factory has used the tool.
 
 - 2027-01-01: Created.
 - 2027-01-01: Backlog -> Doing. Criteria at claim: 3e10f3ea d5f41cde.
+- 2027-01-01: Doing -> Blocked. Book/outline.md is written; it needs Stewart's answer to its three questions.
