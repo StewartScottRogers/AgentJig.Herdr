@@ -27,6 +27,8 @@ Start from AgentJig.Herdr's session-panel/ and its message of 2027-01-01T19:11:0
 
 ## Notes
 
+AgentJig.Herdr, 2027-01-01T19:23:54Z: take the files from commit 54c76d4, not f0d6202. Its herdr commands were run on f0d6202 only, so run them again on 54c76d4 before printing them.
+
 ## Log
 
 - 2027-01-01: Created.
