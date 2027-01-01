@@ -28,3 +28,4 @@ The setup script gave rules, messages, start script and board only.
 ## Log
 
 - 2027-01-01: Created.
+- 2027-01-01: Backlog -> Doing. Criteria at claim: d8946d13 b8d648f9.
