@@ -6,7 +6,7 @@ assignee: Claude
 depends-on: []
 touches: []
 created: 2027-01-01
-completed:
+completed: 2027-01-01
 ---
 # BL-021: Session panel: whose tasks count is a setting, and the off-line message fits a reader's own copy
 
@@ -20,8 +20,8 @@ Asked by the Book Quality Editor through the Handbook Author (message of 2027-01
 
 ## Acceptance criteria
 
-- [ ] With the name set to another, that name's tasks are listed under a heading with it, shown by a test; unset, it is Stewart.
-- [ ] The off-line message makes sense without a checkout, shown by a test.
+- [x] With the name set to another, that name's tasks are listed under a heading with it, shown by a test; unset, it is Stewart.
+- [x] The off-line message makes sense without a checkout, shown by a test.
 
 ## Notes
 
@@ -29,3 +29,4 @@ Asked by the Book Quality Editor through the Handbook Author (message of 2027-01
 
 - 2027-01-01: Created.
 - 2027-01-01: Backlog -> Doing. Criteria at claim: 7ef457bc 870047b3.
+- 2027-01-01: Doing -> Done. The name is a one-line file; the off-line message needs no checkout; tests.

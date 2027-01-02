@@ -1,4 +1,5 @@
-# Prints every agent session herdr knows, and what waits on Stewart. It reads only: it asks herdr for
+# Prints every agent session herdr knows, and what waits on one person (Stewart, unless the file
+# %LOCALAPPDATA%\darkfactory\session-panel-name names another). It reads only: it asks herdr for
 # "agent list" and "--version", and reads the task files in each session's folder. panel.ps1 runs it.
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
@@ -10,6 +11,11 @@ $herdr = if ($env:HERDR_BIN_PATH) { $env:HERDR_BIN_PATH } else { 'herdr' }
 function Format-Plain($Text) { "$Text" -replace '\p{C}', ' ' }
 
 try {
+    $local = if ($env:LOCALAPPDATA) { $env:LOCALAPPDATA } else { Join-Path $HOME '.local/share' }
+    $nameFile = [IO.Path]::Combine($local, 'darkfactory', 'session-panel-name')
+    $name = if (Test-Path -LiteralPath $nameFile) { "$(Get-Content -LiteralPath $nameFile -TotalCount 1)".Trim() }
+    if (-not $name) { $name = 'Stewart' }
+
     $version = "$(& $herdr --version)" -replace '^herdr\s+', ''
     $raw = & $herdr agent list | Out-String
     if ($LASTEXITCODE -ne 0) { throw "'herdr agent list' ended with exit code $LASTEXITCODE." }
@@ -62,8 +68,8 @@ try {
                     catch { "unread   $(Format-Plain $file.FullName) could not be read"; continue }
                     if ($text -notmatch '\A---\r?\n(?s)(.*?)\r?\n---') { continue }
                     $head = $Matches[1]
-                    if ($head -notmatch '(?m)^assignee:\s*Stewart\s*$') { continue }
-                    # Not yet his to do while a task it depends on is not under Tasks/Done.
+                    if ($head -notmatch "(?m)^assignee:\s*$([regex]::Escape($name))\s*$") { continue }
+                    # Not yet theirs to do while a task it depends on is not under Tasks/Done.
                     if ($head -match '(?m)^depends-on:\s*\[(.*?)\]') {
                         $needs = [regex]::Matches($Matches[1], 'BL-\d+').Value
                         $done = @(Get-ChildItem -LiteralPath ([IO.Path]::Combine($cwd, 'Tasks', 'Done')) -Filter 'BL-*.md' -File -Recurse -ErrorAction SilentlyContinue |
@@ -82,7 +88,7 @@ try {
     ''
     # What could not be read is said, and not counted as waiting.
     $unread = @($waiting | Where-Object { $_ -like 'unread *' })
-    "Waiting on Stewart: $($waiting.Count - $unread.Count)"
+    "Waiting on $(Format-Plain $name): $($waiting.Count - $unread.Count)"
     $waiting | Where-Object { $_ -notlike 'unread *' } | ForEach-Object { "  $_" }
     $unread | ForEach-Object { "  $_" }
 }

@@ -12,7 +12,7 @@ $allOff = Join-Path $factory 'tools-off'
 function Write-OffLine([string] $Why) {
     "Session panel is off line: $Why"
     'herdr works as normal.'
-    'Update: git pull in the AgentJig.Herdr checkout. Turn off: herdr plugin disable agentjig.session-panel'
+    'Update: get the newest session-panel files (git pull, if you cloned them). Turn off: herdr plugin disable agentjig.session-panel'
 }
 
 # Changes when this tool or herdr changes, which is when a panel that gave up tries again.

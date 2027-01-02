@@ -176,6 +176,19 @@ Set-Content "$demo/Tasks/Done/2027-01-01/BL-002-x.md" "---`nid: BL-002`n---"
 $out = Invoke-Panel 'ok'
 Assert 'it is listed once that one is done' ($out -match 'BL-004') $out
 
+Reset-Panel
+Set-Task Blocked BL-005 Robin
+Set-Content "$place/local/darkfactory/session-panel-name" 'Robin'
+$out = Invoke-Panel 'ok'
+Assert 'another name: that name''s tasks, under a heading with it' ($out -match 'Waiting on Robin:' -and $out -match 'BL-005' -and $out -notmatch 'BL-001') $out
+Remove-Item "$place/local/darkfactory/session-panel-name"
+$out = Invoke-Panel 'ok'
+Assert 'no name set: Stewart' ($out -match 'Waiting on Stewart:' -and $out -notmatch 'BL-005') $out
+$out = Invoke-Panel 'garbage'
+Assert 'the off-line message needs no checkout' ($out -match 'get the newest session-panel files' -and $out -notmatch 'AgentJig\.Herdr checkout') $out
+Reset-Panel
+Set-Content "$place/local/darkfactory/tools-off" ''
+
 $env:LOCALAPPDATA = $null
 $env:USERPROFILE = "$place/home"
 New-Item -ItemType Directory -Force "$place/home/.local/share/darkfactory" | Out-Null
