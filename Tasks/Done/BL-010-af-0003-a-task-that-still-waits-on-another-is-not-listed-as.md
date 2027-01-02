@@ -6,7 +6,7 @@ assignee: Claude
 depends-on: []
 touches: []
 created: 2027-01-01
-completed:
+completed: 2027-01-01
 ---
 # BL-010: AF-0003: a task that still waits on another is not listed as waiting
 
@@ -20,7 +20,7 @@ Audit/Findings/AF-0003.
 
 ## Acceptance criteria
 
-- [ ] A task with an unfinished dependency is not listed and is listed once it is done, shown by a test.
+- [x] A task with an unfinished dependency is not listed and is listed once it is done, shown by a test.
 
 ## Notes
 
@@ -28,3 +28,4 @@ Audit/Findings/AF-0003.
 
 - 2027-01-01: Created.
 - 2027-01-01: Backlog -> Doing. Criteria at claim: 696fe1b7.
+- 2027-01-01: Doing -> Done. Fixed, with a test that reproduces the finding.

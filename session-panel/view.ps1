@@ -62,6 +62,13 @@ try {
                     if ($text -notmatch '\A---\r?\n(?s)(.*?)\r?\n---') { continue }
                     $head = $Matches[1]
                     if ($head -notmatch '(?m)^assignee:\s*Stewart\s*$') { continue }
+                    # Not yet his to do while a task it depends on is not under Tasks/Done.
+                    if ($head -match '(?m)^depends-on:\s*\[(.*?)\]') {
+                        $needs = [regex]::Matches($Matches[1], 'BL-\d+').Value
+                        $done = @(Get-ChildItem -LiteralPath ([IO.Path]::Combine($cwd, 'Tasks', 'Done')) -Filter 'BL-*.md' -File -Recurse -ErrorAction SilentlyContinue |
+                                ForEach-Object { if ($_.Name -match '^BL-\d+') { $Matches[0] } })
+                        if ($needs | Where-Object { $done -notcontains $_ }) { continue }
+                    }
                     $id = if ($head -match '(?m)^id:\s*(\S+)') { $Matches[1] } else { $file.BaseName }
                     $title = if ($head -match '(?m)^title:\s*(.*?)\s*$') { $Matches[1] } else { '' }
                     "task     $(Format-Plain (Split-Path $cwd -Leaf)) $(Format-Plain $id) ($column) $(Format-Plain $title)"

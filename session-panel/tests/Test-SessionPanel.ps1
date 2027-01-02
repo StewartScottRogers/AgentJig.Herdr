@@ -168,6 +168,14 @@ $out = Invoke-Panel 'ok'
 Assert "a session below the root shows its repository's task, once" ($out -match 'demo BL-001' -and [regex]::Matches($out, 'demo BL-001').Count -eq 1) $out
 $env:FAKE_CWD = $demo
 
+Set-Content "$demo/Tasks/Backlog/BL-004-x.md" "---`nid: BL-004`ntitle: Title of BL-004`nassignee: Stewart`ndepends-on: [BL-002]`n---"
+$out = Invoke-Panel 'ok'
+Assert 'a task that waits on another is not listed' ($out -notmatch 'BL-004') $out
+New-Item -ItemType Directory -Force "$demo/Tasks/Done/2027-01-01" | Out-Null
+Set-Content "$demo/Tasks/Done/2027-01-01/BL-002-x.md" "---`nid: BL-002`n---"
+$out = Invoke-Panel 'ok'
+Assert 'it is listed once that one is done' ($out -match 'BL-004') $out
+
 $env:LOCALAPPDATA = $null
 $env:USERPROFILE = "$place/home"
 New-Item -ItemType Directory -Force "$place/home/.local/share/darkfactory" | Out-Null
