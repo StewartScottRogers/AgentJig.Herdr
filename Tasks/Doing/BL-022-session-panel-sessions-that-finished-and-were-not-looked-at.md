@@ -12,18 +12,19 @@ completed:
 
 ## Goal
 
-<!-- One sentence: what is true once this task is done. -->
+A session that finished and was not looked at is visible apart from what waits.
 
 ## Context
 
-<!-- Why it matters, and where to start. -->
+Choice C of Design/idle-question.md, decided by the Engineering Manager on 2027-01-01 (GF-0002).
 
 ## Acceptance criteria
 
-- [ ] <!-- Something another person can check in the repository without asking a question. -->
+- [ ] A done session is under its own heading, is not counted as waiting and raises no notification, shown by tests.
 
 ## Notes
 
 ## Log
 
 - 2027-01-01: Created.
+- 2027-01-01: Backlog -> Doing. Criteria at claim: db3d8732.
