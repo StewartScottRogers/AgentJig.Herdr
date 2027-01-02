@@ -162,6 +162,12 @@ Assert 'the action opens the panel' ($out -match 'plugin_pane_opened' -and (Get-
 $out = Invoke-Open 'hang' 3
 Assert 'a hanging action is cut off and says so' ($out -match 'is off line' -and $out -match 'within 3 seconds' -and $code -eq 0) $out
 
+New-Item -ItemType Directory -Force "$demo/src/deep" | Out-Null
+$env:FAKE_CWD = "$demo/src/deep"
+$out = Invoke-Panel 'ok'
+Assert "a session below the root shows its repository's task, once" ($out -match 'demo BL-001' -and [regex]::Matches($out, 'demo BL-001').Count -eq 1) $out
+$env:FAKE_CWD = $demo
+
 $env:LOCALAPPDATA = $null
 $env:USERPROFILE = "$place/home"
 New-Item -ItemType Directory -Force "$place/home/.local/share/darkfactory" | Out-Null

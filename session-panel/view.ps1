@@ -41,7 +41,17 @@ try {
         foreach ($agent in $agents | Where-Object agent_status -EQ 'blocked') {
             "session  $(Format-Plain $agent.pane_id) in $(Format-Plain $agent.cwd) is blocked on a question or an approval"
         }
-        foreach ($cwd in $agents.cwd | Where-Object { $_ } | Sort-Object -Unique) {
+        # A session may sit below its repository's root: look upwards for Tasks, no further than the root.
+        $roots = foreach ($cwd in $agents.cwd | Where-Object { $_ } | Sort-Object -Unique) {
+            try {
+                $dir = $cwd
+                while ($dir -and -not (Test-Path -LiteralPath ([IO.Path]::Combine($dir, 'Tasks'))) -and
+                    -not (Test-Path -LiteralPath ([IO.Path]::Combine($dir, '.git')))) { $dir = [IO.Path]::GetDirectoryName($dir) }
+                if ($dir -and (Test-Path -LiteralPath ([IO.Path]::Combine($dir, 'Tasks')))) { $dir } else { $cwd }
+            }
+            catch { $cwd }
+        }
+        foreach ($cwd in $roots | Sort-Object -Unique) {
           try {
             foreach ($column in 'Doing', 'Blocked', 'Backlog') {
                 $dir = Join-Path $cwd "Tasks/$column"
