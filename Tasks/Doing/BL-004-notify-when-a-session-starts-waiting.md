@@ -29,3 +29,5 @@ Item 3 of the Engineering Manager's order of work (AgentJig Plan/order-of-work.m
 
 - 2027-01-01: Created.
 - 2027-01-01: Backlog -> Deferred. Until the session panel has real use (Engineering Manager's order).
+- 2027-01-01: Deferred -> Backlog. The panel has a real use (2027-01-01 19:22).
+- 2027-01-01: Backlog -> Doing. Criteria at claim: 5b0198f0 ac1633c0.
