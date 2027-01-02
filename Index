@@ -88,6 +88,7 @@ Handled	20270102T045920Z-ohreallymedia-to-all-Copy-the-new-message-tree-the-two-
 Handled	20270102T050015Z-ohreallymedia-to-AgentJig-Herdr-Panel-list-a-session-marked-asks-yes-und-b2f85ac2-806685	c033a256	1798868462
 Handled	20270102T051029Z-ohreallymedia-to-AgentJig-Herdr-Approved-remove-AgentJiggy-Herdr-from-yo-b2f85ac2-822473	c033a256	1798866714
 Handled	20270102T053351Z-ohreallymedia-to-AgentJig-Herdr-BL-022-ready-BL-005-accepted-record-its-b2f85ac2-852802	c033a256	1798868118
+Handled	20270102T085822Z-ohreallymedia-to-all-Final-message-tree-ten-repositories-b2f85ac2-1038414	c033a256	1798880396
 Outbox	20270101T173241Z-AgentJig-Herdr-to-ohreallymedia-AgentJig-Herdr-is-running-c033a256-610309	AgentJig.Herdr	ohreallymedia		info			2027-01-01T17:32:41Z	AgentJig.Herdr is running
 Outbox	20270101T180356Z-AgentJig-Herdr-to-ohreallymedia-AgentJig-Herdr-is-closed-for-the-day-c033a256-640075	AgentJig.Herdr	ohreallymedia		info			2027-01-01T18:03:56Z	AgentJig.Herdr is closed for the day
 Outbox	20270101T185541Z-AgentJig-Herdr-to-AgentJiggy-Herdr-First-herdr-extension-the-session-pan-c033a256-24170	AgentJig.Herdr	AgentJiggy.Herdr		info			2027-01-01T18:55:41Z	First herdr extension: the session panel (BL-002), please wait for the done notice
@@ -114,3 +115,4 @@ Outbox	20270102T042048Z-AgentJig-Herdr-to-ohreallymedia-Two-designs-for-the-Engi
 Outbox	20270102T050055Z-AgentJig-Herdr-to-ohreallymedia-Message-tree-copied-af230e0-c033a256-809090	AgentJig.Herdr	ohreallymedia		reply	20270102T045920Z-ohreallymedia-to-all-Copy-the-new-message-tree-the-two-handbooks-joined-b2f85ac2-803973	done	2027-01-02T05:00:55Z	Message tree copied (af230e0)
 Outbox	20270102T052617Z-AgentJig-Herdr-to-ohreallymedia-Built-and-passed-herdr-version-hold-BL-c033a256-843173	AgentJig.Herdr	ohreallymedia		info			2027-01-02T05:26:17Z	Built and passed: herdr version hold (BL-005), finished-and-unseen heading (BL-022)
 Outbox	20270102T054102Z-AgentJig-Herdr-to-ohreallymedia-asks-yes-is-listed-under-Waiting-on-Stewa-c033a256-859907	AgentJig.Herdr	ohreallymedia		reply	20270102T050015Z-ohreallymedia-to-AgentJig-Herdr-Panel-list-a-session-marked-asks-yes-und-b2f85ac2-806685	done	2027-01-02T05:41:02Z	asks=yes is listed under Waiting on Stewart (BL-023, panel 0.5.0)
+Outbox	20270102T085956Z-AgentJig-Herdr-to-ohreallymedia-Final-message-tree-copied-d3372fb-c033a256-1042918	AgentJig.Herdr	ohreallymedia		reply	20270102T085822Z-ohreallymedia-to-all-Final-message-tree-ten-repositories-b2f85ac2-1038414	done	2027-01-02T08:59:56Z	Final message tree copied (d3372fb)
