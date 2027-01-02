@@ -6,7 +6,7 @@ assignee: Claude
 depends-on: []
 touches: []
 created: 2027-01-01
-completed:
+completed: 2027-01-01
 ---
 # BL-023: Session panel: a session marked asks=yes waits, as asked a question
 
@@ -20,7 +20,7 @@ The Engineering Manager, through the Chief of Staff (2027-01-02T05:00:15Z). Agen
 
 ## Acceptance criteria
 
-- [ ] Marked idle or done: under Waiting on, once; marked working: ignored; no tokens: as before; no notification. Shown by tests.
+- [x] Marked idle or done: under Waiting on, once; marked working: ignored; no tokens: as before; no notification. Shown by tests.
 
 ## Notes
 
@@ -28,3 +28,4 @@ The Engineering Manager, through the Chief of Staff (2027-01-02T05:00:15Z). Agen
 
 - 2027-01-01: Created.
 - 2027-01-01: Backlog -> Doing. Criteria at claim: 1d239a62.
+- 2027-01-01: Doing -> Done. Built and tested against a pretend herdr.

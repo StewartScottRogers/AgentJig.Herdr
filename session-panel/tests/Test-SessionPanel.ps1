@@ -37,6 +37,7 @@ switch ($env:FAKE_MODE) {
     'noagents' { '{"result":{"type":"agent_list"}}' }
     'nostatus' { '{"result":{"agents":[{"pane_id":"w1:p1"}]}}' }
     'empty' { '{"result":{"agents":[]}}' }
+    'asks' { "{`"result`":{`"agents`":[{`"pane_id`":`"w4:p1`",`"agent`":`"claude`",`"agent_status`":`"idle`",`"cwd`":$cwd,`"tokens`":{`"asks`":`"yes`"}},{`"pane_id`":`"w5:p1`",`"agent`":`"claude`",`"agent_status`":`"done`",`"cwd`":$cwd,`"tokens`":{`"asks`":`"yes`"}},{`"pane_id`":`"w6:p1`",`"agent`":`"claude`",`"agent_status`":`"working`",`"cwd`":$cwd,`"tokens`":{`"asks`":`"yes`"}}]}}" }
     'done' { "{`"result`":{`"agents`":[{`"pane_id`":`"w3:p1`",`"agent`":`"claude`",`"agent_status`":`"done`",`"cwd`":$cwd}]}}" }
     default { "{`"result`":{`"agents`":[{`"pane_id`":`"w1:p1`",`"agent`":`"claude`",`"agent_status`":`"blocked`",`"cwd`":$cwd},{`"pane_id`":`"w2:p1`",`"agent`":`"claude`",`"agent_status`":`"idle`",`"cwd`":$cwd}]}}" }
 }
@@ -78,6 +79,10 @@ Assert 'no finished heading when none is done' ($out -notmatch 'Finished, not lo
 $out = Invoke-Panel 'done'
 Assert 'a done session is listed under its own heading' ($out -match 'Finished, not looked at: 1\s+session\s+w3:p1') $out
 Assert 'and is not counted as waiting' ($out -match 'Waiting on Stewart: 1' -and $out -notmatch 'is blocked') $out
+$out = Invoke-Panel 'asks'
+Assert 'a marked idle or done session waits, as asked a question' ($out -match 'session\s+w4:p1 .* asked a question' -and $out -match 'session\s+w5:p1 .* asked a question' -and $out -match 'Waiting on Stewart: 3') $out
+Assert 'and is not listed again as finished' ($out -notmatch 'Finished, not looked at') $out
+Assert 'the mark is ignored while working' ($out -notmatch 'w6:p1 .* asked') $out
 $out = Invoke-Panel 'empty'
 Assert 'no sessions is not a fault' ($out -match 'Sessions: 0' -and $out -match 'Waiting on Stewart: 0') $out
 $out = Invoke-Panel 'newer'

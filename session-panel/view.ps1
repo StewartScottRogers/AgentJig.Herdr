@@ -44,7 +44,13 @@ try {
         (Format-Plain $agent.agent), (Format-Plain $folder)
     }
 
+    # AgentJig.Claude marks a pane whose agent asked a question. A herdr without tokens marks none.
+    $asked = @($agents | Where-Object { $_.tokens.asks -eq 'yes' -and $_.agent_status -in 'idle', 'done' })
+
     $waiting = @(
+        foreach ($agent in $asked) {
+            "session  $(Format-Plain $agent.pane_id) in $(Format-Plain $agent.cwd) asked a question"
+        }
         foreach ($agent in $agents | Where-Object agent_status -EQ 'blocked') {
             "session  $(Format-Plain $agent.pane_id) in $(Format-Plain $agent.cwd) is blocked on a question or an approval"
         }
@@ -93,7 +99,7 @@ try {
     $unread | ForEach-Object { "  $_" }
 
     # "done" is herdr's word for finished and not looked at. It is not counted as waiting, and no pane is read.
-    $finished = @($agents | Where-Object agent_status -EQ 'done')
+    $finished = @($agents | Where-Object { $_.agent_status -eq 'done' -and $_.pane_id -notin $asked.pane_id })
     if ($finished) {
         ''
         "Finished, not looked at: $($finished.Count)"

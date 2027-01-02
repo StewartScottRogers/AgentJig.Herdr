@@ -35,7 +35,9 @@ starts two short `pwsh` processes each time. Turn only the notification off with
 A session that herdr reports as `done` (finished, not looked at) is listed under "Finished, not looked at". It is not
 counted as waiting, raises no notification, and its screen is not read.
 
-A question that an agent asks in plain text and then sits `idle` or `done` on is **not** seen as waiting. A repository with no
+An `idle` or `done` session whose pane carries the token `asks=yes` is listed as "asked a question", under what waits,
+with no notification. Something else has to set the mark (AgentJig.Claude's hook, not yet judged ready). Without it, a
+question that an agent asks in plain text and then sits on is **not** seen as waiting. A repository with no
 session running is not looked at. Panes without an agent are not listed.
 
 ## Your own name
@@ -89,7 +91,7 @@ Each use for real work, not a test: the date and who.
 | `plugin enable` | `plugin list` showed it enabled again |
 | The `tools-off` file made, `panel.ps1` run, the file deleted | Off line, `switched off`; then listed the sessions again |
 | `plugin unlink`, then `plugin list` | `No plugins installed.` |
-| `tests/Test-SessionPanel.ps1` | 40 checks passed, against a pretend herdr with faults injected |
+| `tests/Test-SessionPanel.ps1` | 43 checks passed, against a pretend herdr with faults injected |
 | 0.2.0 linked; a spare pane reported `blocked` twice (`pane report-agent`) | One hook run said `Told:`; `notification show` answered `shown`. Nobody watched the screen |
 | The same with the `notify-off` file, with the plugin disabled, and unlinked | No notice; no hook ran when disabled |
 
