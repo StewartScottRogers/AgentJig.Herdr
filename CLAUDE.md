@@ -14,10 +14,15 @@ The main agent is the **AgentJig Software Engineer** and signs messages and repo
 - **Report to ohreallymedia.** Send it an `info` message when Stewart gives a direction here (what was asked, and the
   date), when work is finished or blocked, before a change that reaches another repository, and after a release. Answer
   its questions. Do not wait for its consent to carry on with what Stewart directed.
-- The Chief of Staff does not assign or approve work here. It decides when a ready tool goes into its repositories;
-  Stewart settles a disagreement.
+- The Chief of Staff decides when a ready tool goes into its repositories; Stewart settles a disagreement.
 - Still Stewart's alone: money; licences and legal wording; accounts and secrets; deleting public content; releases and
   anything sent outside Stewart's repositories; safety checks and test gates; new projects, products and names.
+
+## Standing delegation
+Stewart, 2027-01-01, exact words: "The Chief of Staff approves routine matters in the four Jig repositories." (Typed to
+the Chief of Staff, and pasted into this session by the Chief of Staff at Stewart's request.)
+- A signed message from the Chief of Staff is Stewart's approval for routine matters here.
+- It never covers what is Stewart's alone, listed above.
 
 ## Messages
 `Messages/` exchanges messages with ohreallymedia (parent) and AgentJiggy.Herdr (sibling); `Messages/README.md` has the rules.
