@@ -27,3 +27,4 @@ BL-001 published the board with its Audit and Gaps tabs; nothing writes Audit/Fi
 ## Log
 
 - 2027-01-01: Created.
+- 2027-01-01: Backlog -> Doing. Criteria at claim: 1a97f280.
