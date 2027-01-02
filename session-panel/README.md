@@ -55,7 +55,8 @@ deleted.
 
 Each use for real work, not a test: the date and who.
 
-None recorded yet.
+- 2027-01-01 19:22, Engineering Manager: ran `pwsh -File session-panel/panel.ps1` (the script, not the herdr action) to
+  see which factory sessions were working. It listed 14 sessions and 4 things waiting. As reported by the Manager.
 
 ## Tried on
 
