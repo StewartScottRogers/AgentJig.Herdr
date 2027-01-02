@@ -6,7 +6,7 @@ $plugin = Join-Path $place 'plugin'
 $demo = Join-Path $place 'demo'
 $calls = Join-Path $place 'calls'
 New-Item -ItemType Directory -Force $plugin, "$demo/Tasks/Blocked", "$demo/Tasks/Backlog", "$demo/Tasks/Done" | Out-Null
-Copy-Item (Join-Path $PSScriptRoot '../panel.ps1'), (Join-Path $PSScriptRoot '../view.ps1') $plugin
+Copy-Item (Join-Path $PSScriptRoot '../panel.ps1'), (Join-Path $PSScriptRoot '../view.ps1'), (Join-Path $PSScriptRoot '../notify.ps1') $plugin
 
 function Set-Task([string] $Column, [string] $Id, [string] $Assignee) {
     Set-Content "$demo/Tasks/$Column/$Id-x.md" "---`nid: $Id`ntitle: Title of $Id`nassignee: $Assignee`n---`nBody"
@@ -18,6 +18,12 @@ Set-Task Done BL-003 Stewart
 Set-Content "$place/fake.ps1" @'
 Add-Content $env:FAKE_CALLS ($args -join ' ')
 if ("$args" -eq '--version') { if ($env:FAKE_MODE -eq 'newer') { 'herdr 0.10.0' } else { 'herdr 0.9.5' }; exit 0 }
+if ($args[0] -eq 'notification') {
+    if ($env:FAKE_MODE -eq 'hang') { Start-Sleep 60 }
+    if ($env:FAKE_MODE -eq 'crash') { exit 3 }
+    if ($env:FAKE_MODE -eq 'toastoff') { '{"result":{"shown":false,"reason":"disabled"}}' } else { '{"result":{"shown":true,"reason":"shown"}}' }
+    exit 0
+}
 $cwd = $env:FAKE_CWD | ConvertTo-Json
 switch ($env:FAKE_MODE) {
     'garbage' { '<html>not json' }
@@ -96,6 +102,41 @@ Set-Content "$place/local/darkfactory/tools-off" ''
 $count = @(Get-Content $calls).Count
 $out = Invoke-Panel 'ok'
 Assert 'the switch for all our tools turns it off' ($out -match 'switched off' -and @(Get-Content $calls).Count -eq $count -and $code -eq 0) $out
+
+Remove-Item "$place/local/darkfactory/tools-off"
+Reset-Panel
+function Send-Status([string] $Status, [string] $Mode = 'ok', [int] $Timeout = 30) {
+    $env:FAKE_MODE = $Mode
+    $env:HERDR_PLUGIN_EVENT_JSON = "{`"event`":`"pane_agent_status_changed`",`"data`":{`"pane_id`":`"w1:p1`",`"agent`":`"claude`",`"agent_status`":`"$Status`"}}"
+    $out = (& (Get-Process -Id $PID).Path -NoProfile -File "$plugin/panel.ps1" -Script notify.ps1 -TimeoutSeconds $Timeout) -join "`n"
+    $script:code = $LASTEXITCODE
+    $out
+}
+function Get-Notices { @(Get-Content $calls | Where-Object { $_ -like 'notification show*' }).Count }
+$null = Send-Status 'working'
+Assert 'a working session raises nothing' ((Get-Notices) -eq 0) (Get-Content $calls)
+$null = Send-Status 'blocked'; $null = Send-Status 'blocked'
+Assert 'a session that becomes blocked raises one notification' ((Get-Notices) -eq 1) (Get-Content $calls)
+$null = Send-Status 'idle'; $null = Send-Status 'blocked'
+Assert 'blocked again later raises another' ((Get-Notices) -eq 2) (Get-Content $calls)
+$null = Send-Status 'idle'
+$out = Send-Status 'blocked' 'toastoff'
+Assert 'a notification herdr does not show is said' ($out -match 'not shown: disabled') $out
+Set-Content "$place/local/darkfactory/session-panel-notify-off" ''
+$count = Get-Notices
+$null = Send-Status 'blocked'
+Assert 'its own switch turns the notification off' ((Get-Notices) -eq $count) (Get-Content $calls)
+$out = Invoke-Panel 'ok'
+Assert 'and leaves the panel on' ($out -match 'Sessions: 2') $out
+Remove-Item "$place/local/darkfactory/session-panel-notify-off"
+$out = Send-Status 'blocked' 'crash'
+Assert 'a crash is off line and ends normally' ($out -match 'is off line' -and $code -eq 0) $out
+$out = Send-Status 'blocked' 'hang' 3
+Assert 'a hang is cut off' ($out -match 'within 3 seconds' -and $code -eq 0) $out
+Set-Content "$place/local/darkfactory/tools-off" ''
+$count = Get-Notices
+$null = Send-Status 'blocked'
+Assert 'the switch for all our tools turns the notification off' ((Get-Notices) -eq $count) (Get-Content $calls)
 
 $env:LOCALAPPDATA = $null
 $env:USERPROFILE = "$place/home"

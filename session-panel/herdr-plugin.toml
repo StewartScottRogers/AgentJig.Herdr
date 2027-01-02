@@ -1,8 +1,8 @@
 id = "agentjig.session-panel"
 name = "Session panel"
-version = "0.1.0"
+version = "0.2.0"
 min_herdr_version = "0.9.5"
-description = "Every agent session with its state, and what waits on Stewart. Reads only."
+description = "Every agent session with its state, what waits on Stewart, and a notification when a session starts waiting."
 platforms = ["windows"]
 
 [[panes]]
@@ -10,6 +10,10 @@ id = "panel"
 title = "Session panel"
 placement = "split"
 command = ["pwsh", "-NoProfile", "-File", "panel.ps1"]
+
+[[events]]
+on = "pane.agent_status_changed"
+command = ["pwsh", "-NoProfile", "-File", "panel.ps1", "-Script", "notify.ps1"]
 
 [[actions]]
 id = "open"

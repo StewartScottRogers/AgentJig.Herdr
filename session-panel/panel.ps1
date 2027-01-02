@@ -1,12 +1,12 @@
-# The front door (ohreallymedia Standards/Compatibility.md). It runs view.ps1 separately, with a time limit.
+# The front door (ohreallymedia Standards/Compatibility.md). It runs view.ps1, or notify.ps1, separately, with a time limit.
 # Whatever goes wrong there, it says the panel is off line and ends normally. Keep it small.
-param([int] $TimeoutSeconds = 15)
+param([int] $TimeoutSeconds = 15, [ValidateSet('view.ps1', 'notify.ps1')] [string] $Script = 'view.ps1')
 $ErrorActionPreference = 'Stop'
 
 $local = if ($env:LOCALAPPDATA) { $env:LOCALAPPDATA } else { Join-Path $HOME '.local/share' }
 $factory = Join-Path $local 'darkfactory'
 $state = if ($env:HERDR_PLUGIN_STATE_DIR) { $env:HERDR_PLUGIN_STATE_DIR } else { Join-Path $factory 'session-panel' }
-$failures = Join-Path $state 'failures'
+$failures = Join-Path $state $(if ($Script -eq 'view.ps1') { 'failures' } else { 'failures-notify' })
 $allOff = Join-Path $factory 'tools-off'
 
 function Write-OffLine([string] $Why) {
@@ -39,7 +39,7 @@ try {
         }
         else {
             $start = [Diagnostics.ProcessStartInfo]::new((Get-Process -Id $PID).Path)
-            foreach ($a in '-NoProfile', '-NonInteractive', '-File', (Join-Path $PSScriptRoot 'view.ps1')) { $start.ArgumentList.Add($a) }
+            foreach ($a in '-NoProfile', '-NonInteractive', '-File', (Join-Path $PSScriptRoot $Script)) { $start.ArgumentList.Add($a) }
             $start.RedirectStandardOutput = $true
             $start.RedirectStandardError = $true
             $start.StandardOutputEncoding = [Text.Encoding]::UTF8

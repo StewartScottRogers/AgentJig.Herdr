@@ -14,6 +14,13 @@ Waiting on Stewart: 2
 
 (The layout, with made-up names.)
 
+## The notification
+
+When a session becomes `blocked`, the plugin asks herdr to show "A session is waiting" with the agent and pane, once for
+each wait. herdr already plays its own sound; this adds no sound. herdr runs the hook on every status change, which
+starts two short `pwsh` processes each time. Turn only the notification off with the file
+`%LOCALAPPDATA%\darkfactory\session-panel-notify-off`. Disabling or unlinking the plugin removes it too.
+
 ## What counts as waiting
 
 - A session that herdr reports as `blocked`.
@@ -68,7 +75,9 @@ Each use for real work, not a test: the date and who.
 | `plugin enable` | `plugin list` showed it enabled again |
 | The `tools-off` file made, `panel.ps1` run, the file deleted | Off line, `switched off`; then listed the sessions again |
 | `plugin unlink`, then `plugin list` | `No plugins installed.` |
-| `tests/Test-SessionPanel.ps1` | 19 checks passed, against a pretend herdr with faults injected |
+| `tests/Test-SessionPanel.ps1` | 28 checks passed, against a pretend herdr with faults injected |
+| 0.2.0 linked; a spare pane reported `blocked` twice (`pane report-agent`) | One hook run said `Told:`; `notification show` answered `shown`. Nobody watched the screen |
+| The same with the `notify-off` file, with the plugin disabled, and unlinked | No notice; no hook ran when disabled |
 
 Not tried: other versions of herdr (the compatibility standard asks for the two before the current one), Linux and
 macOS, `herdr plugin install` from GitHub, and a key bound to the action. Nothing is released.

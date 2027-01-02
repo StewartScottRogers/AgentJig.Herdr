@@ -6,7 +6,7 @@ assignee: Claude
 depends-on: []
 touches: []
 created: 2027-01-01
-completed:
+completed: 2027-01-01
 ---
 # BL-004: Notify when a session starts waiting
 
@@ -20,10 +20,12 @@ Item 3 of the Engineering Manager's order of work (AgentJig Plan/order-of-work.m
 
 ## Acceptance criteria
 
-- [ ] A session changing to blocked raises one notification, shown by a test.
-- [ ] It has an off switch and a removal step, both tested, and follows ohreallymedia Standards/Compatibility.md.
+- [x] A session changing to blocked raises one notification, shown by a test.
+- [x] It has an off switch and a removal step, both tested, and follows ohreallymedia Standards/Compatibility.md.
 
 ## Notes
+
+One notification per wait is shown by the tests and one real trial on herdr 0.9.5. Removal tested: unlink.
 
 ## Log
 
@@ -31,3 +33,4 @@ Item 3 of the Engineering Manager's order of work (AgentJig Plan/order-of-work.m
 - 2027-01-01: Backlog -> Deferred. Until the session panel has real use (Engineering Manager's order).
 - 2027-01-01: Deferred -> Backlog. The panel has a real use (2027-01-01 19:22).
 - 2027-01-01: Backlog -> Doing. Criteria at claim: 5b0198f0 ac1633c0.
+- 2027-01-01: Doing -> Done. A blocked session raises one notification; tried on herdr 0.9.5; 28 checks.
