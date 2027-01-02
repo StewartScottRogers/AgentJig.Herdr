@@ -45,6 +45,10 @@ jobs:
         shell: pwsh
         run: session-panel/tests/Test-SessionPanel.ps1
 
+      - name: Test the herdr version hold
+        shell: powershell
+        run: version-hold/tests/Test-MayUpdate.ps1
+
   herdr:
     name: herdr ${{ matrix.herdr }}
     runs-on: windows-latest

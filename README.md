@@ -5,6 +5,7 @@
 Nothing is released yet.
 
 - [Session panel](session-panel/README.md): every agent session with its state, and what waits on Stewart. Reads only.
+- [Version hold](version-hold/README.md): the start script updates herdr only to a release that passed the daily check.
 - [Handbook](Handbook/README.md): A Toolsmith's Handbook for herdr, about these tools.
 - [Task board](https://stewartscottrogers.github.io/AgentJig.Herdr/)
 

@@ -1,6 +1,6 @@
 # Holding herdr and Claude Code at versions that passed (BL-005)
 
-Status: **proposed**, sent to the Engineering Manager on 2027-01-01. Nothing is built.
+Status: **built for herdr** (2027-01-01), with the Engineering Manager's changes: see `version-hold/README.md`. The text below is what was proposed.
 
 ## Need
 

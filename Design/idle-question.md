@@ -1,7 +1,7 @@
 # Seeing a question at an idle prompt (GF-0002, BL-012)
 
-Status: **proposed**, sent to the Engineering Manager on 2027-01-01. Accepted for a design only: nothing reads pane
-text until the design is agreed.
+Status: **decided** by the Engineering Manager on 2027-01-01: C now (BL-022); A later, as an AgentJig.Claude design the
+Engineering Manager accepts first; B not at all. GF-0002 stays open until A.
 
 ## Need
 

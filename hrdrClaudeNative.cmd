@@ -335,9 +335,18 @@ if not defined HERDR (
     goto :die
 )
 
-REM  Keep herdr current (best-effort; ignore failures on an offline/pinned box).
+REM  Keep herdr current, but only with a release that passed our daily check (version-hold\README.md).
+REM  Any doubt skips the update; the start goes on. This does not protect this computer until every start
+REM  script on it asks the same, and a first install (above) still takes the latest.
+if not exist "%REPO_DIR%\version-hold\may-update-herdr.ps1" (
+    echo       not updating herdr: the version check is not in "%REPO_DIR%" yet.
+    goto :herdr_updated
+)
+powershell -NoProfile -ExecutionPolicy Bypass -File "%REPO_DIR%\version-hold\may-update-herdr.ps1" -Herdr "%HERDR%"
+if errorlevel 1 goto :herdr_updated
 echo       updating herdr ...
 "%HERDR%" update 2>nul
+:herdr_updated
 
 REM  Guarantee both native integration hooks are installed -- "claude" so the pane
 REM  reports Claude's state in the sidebar, and "copilot" alongside it. Each is
