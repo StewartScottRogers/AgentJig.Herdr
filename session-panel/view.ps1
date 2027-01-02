@@ -80,8 +80,11 @@ try {
         }
     )
     ''
-    "Waiting on Stewart: $($waiting.Count)"
-    $waiting | ForEach-Object { "  $_" }
+    # What could not be read is said, and not counted as waiting.
+    $unread = @($waiting | Where-Object { $_ -like 'unread *' })
+    "Waiting on Stewart: $($waiting.Count - $unread.Count)"
+    $waiting | Where-Object { $_ -notlike 'unread *' } | ForEach-Object { "  $_" }
+    $unread | ForEach-Object { "  $_" }
 }
 catch {
     [Console]::Error.WriteLine($_.Exception.Message)

@@ -148,7 +148,7 @@ Reset-Panel
 $drive = [char[]](90..68) | Where-Object { -not (Test-Path "$($_):\") } | Select-Object -First 1
 $env:FAKE_CWD = "$($drive):\gone"
 $out = Invoke-Panel 'ok'
-Assert 'a folder on a missing drive is named, and the sessions still listed' ($out -match 'Sessions: 2' -and $out -match 'unread .*gone could not be read' -and $out -notmatch 'off line') $out
+Assert 'a folder on a missing drive is named, and the sessions still listed' ($out -match 'Sessions: 2' -and $out -match 'unread .*gone could not be read' -and $out -match 'Waiting on Stewart: 1' -and $out -notmatch 'off line') $out
 $env:FAKE_CWD = $demo
 
 function Invoke-Open([string] $Mode, [int] $Timeout = 30) {
