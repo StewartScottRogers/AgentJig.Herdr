@@ -6,7 +6,7 @@ assignee: Claude
 depends-on: []
 touches: []
 created: 2027-01-01
-completed:
+completed: 2027-01-01
 ---
 # BL-022: Session panel: sessions that finished and were not looked at, under their own heading
 
@@ -20,7 +20,7 @@ Choice C of Design/idle-question.md, decided by the Engineering Manager on 2027-
 
 ## Acceptance criteria
 
-- [ ] A done session is under its own heading, is not counted as waiting and raises no notification, shown by tests.
+- [x] A done session is under its own heading, is not counted as waiting and raises no notification, shown by tests.
 
 ## Notes
 
@@ -28,3 +28,4 @@ Choice C of Design/idle-question.md, decided by the Engineering Manager on 2027-
 
 - 2027-01-01: Created.
 - 2027-01-01: Backlog -> Doing. Criteria at claim: db3d8732.
+- 2027-01-01: Doing -> Done. Heading built and tested; notify.ps1 acts only on blocked, unchanged.

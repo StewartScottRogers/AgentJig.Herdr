@@ -37,6 +37,7 @@ switch ($env:FAKE_MODE) {
     'noagents' { '{"result":{"type":"agent_list"}}' }
     'nostatus' { '{"result":{"agents":[{"pane_id":"w1:p1"}]}}' }
     'empty' { '{"result":{"agents":[]}}' }
+    'done' { "{`"result`":{`"agents`":[{`"pane_id`":`"w3:p1`",`"agent`":`"claude`",`"agent_status`":`"done`",`"cwd`":$cwd}]}}" }
     default { "{`"result`":{`"agents`":[{`"pane_id`":`"w1:p1`",`"agent`":`"claude`",`"agent_status`":`"blocked`",`"cwd`":$cwd},{`"pane_id`":`"w2:p1`",`"agent`":`"claude`",`"agent_status`":`"idle`",`"cwd`":$cwd}]}}" }
 }
 '@
@@ -73,6 +74,10 @@ Assert 'no note on the tested herdr' ($out -notmatch 'Note:') $out
 $asked = @(Get-Content $calls | Sort-Object -Unique)
 Assert 'herdr is only asked for the list and the version' (($asked -join ',') -eq '--version,agent list') $asked
 Assert 'the task files are unchanged' ((Get-Board) -eq $before) (Get-Board)
+Assert 'no finished heading when none is done' ($out -notmatch 'Finished, not looked at') $out
+$out = Invoke-Panel 'done'
+Assert 'a done session is listed under its own heading' ($out -match 'Finished, not looked at: 1\s+session\s+w3:p1') $out
+Assert 'and is not counted as waiting' ($out -match 'Waiting on Stewart: 1' -and $out -notmatch 'is blocked') $out
 $out = Invoke-Panel 'empty'
 Assert 'no sessions is not a fault' ($out -match 'Sessions: 0' -and $out -match 'Waiting on Stewart: 0') $out
 $out = Invoke-Panel 'newer'

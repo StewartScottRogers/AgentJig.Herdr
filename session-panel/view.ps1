@@ -91,6 +91,14 @@ try {
     "Waiting on $(Format-Plain $name): $($waiting.Count - $unread.Count)"
     $waiting | Where-Object { $_ -notlike 'unread *' } | ForEach-Object { "  $_" }
     $unread | ForEach-Object { "  $_" }
+
+    # "done" is herdr's word for finished and not looked at. It is not counted as waiting, and no pane is read.
+    $finished = @($agents | Where-Object agent_status -EQ 'done')
+    if ($finished) {
+        ''
+        "Finished, not looked at: $($finished.Count)"
+        foreach ($agent in $finished) { "  session  $(Format-Plain $agent.pane_id) in $(Format-Plain $agent.cwd)" }
+    }
 }
 catch {
     [Console]::Error.WriteLine($_.Exception.Message)
