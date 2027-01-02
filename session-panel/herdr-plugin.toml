@@ -18,4 +18,4 @@ command = ["pwsh", "-NoProfile", "-File", "panel.ps1", "-Script", "notify.ps1"]
 [[actions]]
 id = "open"
 title = "Open the session panel"
-command = ["pwsh", "-NoProfile", "-File", "open.ps1"]
+command = ["pwsh", "-NoProfile", "-File", "panel.ps1", "-Script", "open.ps1"]

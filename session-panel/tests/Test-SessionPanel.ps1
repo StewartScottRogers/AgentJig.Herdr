@@ -6,7 +6,7 @@ $plugin = Join-Path $place 'plugin'
 $demo = Join-Path $place 'demo'
 $calls = Join-Path $place 'calls'
 New-Item -ItemType Directory -Force $plugin, "$demo/Tasks/Blocked", "$demo/Tasks/Backlog", "$demo/Tasks/Done" | Out-Null
-Copy-Item (Join-Path $PSScriptRoot '../panel.ps1'), (Join-Path $PSScriptRoot '../view.ps1'), (Join-Path $PSScriptRoot '../notify.ps1') $plugin
+Copy-Item (Join-Path $PSScriptRoot '../panel.ps1'), (Join-Path $PSScriptRoot '../view.ps1'), (Join-Path $PSScriptRoot '../notify.ps1'), (Join-Path $PSScriptRoot '../open.ps1') $plugin
 
 function Set-Task([string] $Column, [string] $Id, [string] $Assignee) {
     Set-Content "$demo/Tasks/$Column/$Id-x.md" "---`nid: $Id`ntitle: Title of $Id`nassignee: $Assignee`n---`nBody"
@@ -22,6 +22,11 @@ if ($args[0] -eq 'notification') {
     if ($env:FAKE_MODE -eq 'hang') { Start-Sleep 60 }
     if ($env:FAKE_MODE -eq 'crash') { exit 3 }
     if ($env:FAKE_MODE -eq 'toastoff') { '{"result":{"shown":false,"reason":"disabled"}}' } else { '{"result":{"shown":true,"reason":"shown"}}' }
+    exit 0
+}
+if ($args[0] -eq 'plugin') {
+    if ($env:FAKE_MODE -eq 'hang') { Start-Sleep 60 }
+    '{"result":{"type":"plugin_pane_opened"}}'
     exit 0
 }
 $cwd = $env:FAKE_CWD | ConvertTo-Json
@@ -145,6 +150,17 @@ $env:FAKE_CWD = "$($drive):\gone"
 $out = Invoke-Panel 'ok'
 Assert 'a folder on a missing drive is named, and the sessions still listed' ($out -match 'Sessions: 2' -and $out -match 'unread .*gone could not be read' -and $out -notmatch 'off line') $out
 $env:FAKE_CWD = $demo
+
+function Invoke-Open([string] $Mode, [int] $Timeout = 30) {
+    $env:FAKE_MODE = $Mode
+    $out = (& (Get-Process -Id $PID).Path -NoProfile -File "$plugin/panel.ps1" -Script open.ps1 -TimeoutSeconds $Timeout) -join "`n"
+    $script:code = $LASTEXITCODE
+    $out
+}
+$out = Invoke-Open 'ok'
+Assert 'the action opens the panel' ($out -match 'plugin_pane_opened' -and (Get-Content $calls)[-1] -like 'plugin pane open*') $out
+$out = Invoke-Open 'hang' 3
+Assert 'a hanging action is cut off and says so' ($out -match 'is off line' -and $out -match 'within 3 seconds' -and $code -eq 0) $out
 
 $env:LOCALAPPDATA = $null
 $env:USERPROFILE = "$place/home"
