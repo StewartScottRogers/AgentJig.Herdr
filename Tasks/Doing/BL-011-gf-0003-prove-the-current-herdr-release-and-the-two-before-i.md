@@ -27,3 +27,4 @@ Gap/Findings/GF-0003. The Engineering Manager (2027-01-01): do not wait for the 
 ## Log
 
 - 2027-01-01: Created.
+- 2027-01-01: Backlog -> Doing. Criteria at claim: fbc9edb8.
