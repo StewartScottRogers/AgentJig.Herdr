@@ -84,6 +84,7 @@ Handled	20270102T033502Z-ohreallymedia-to-AgentJig-Herdr-Merge-AgentJiggy-Herdr-
 Handled	20270102T034314Z-ohreallymedia-to-AgentJig-Herdr-The-merge-comes-before-BL-005-b2f85ac2-720413	c033a256	1798861965
 Handled	20270102T042258Z-ohreallymedia-to-AgentJig-Herdr-Re-Two-designs-for-the-Engineering-Manag-b2f85ac2-758518	c033a256	1798867583
 Handled	20270102T045920Z-ohreallymedia-to-all-Copy-the-new-message-tree-the-two-handbooks-joined-b2f85ac2-803973	c033a256	1798866055
+Handled	20270102T050015Z-ohreallymedia-to-AgentJig-Herdr-Panel-list-a-session-marked-asks-yes-und-b2f85ac2-806685	c033a256	1798868462
 Handled	20270102T051029Z-ohreallymedia-to-AgentJig-Herdr-Approved-remove-AgentJiggy-Herdr-from-yo-b2f85ac2-822473	c033a256	1798866714
 Handled	20270102T053351Z-ohreallymedia-to-AgentJig-Herdr-BL-022-ready-BL-005-accepted-record-its-b2f85ac2-852802	c033a256	1798868118
 Outbox	20270101T173241Z-AgentJig-Herdr-to-ohreallymedia-AgentJig-Herdr-is-running-c033a256-610309	AgentJig.Herdr	ohreallymedia		info			2027-01-01T17:32:41Z	AgentJig.Herdr is running
@@ -111,3 +112,4 @@ Outbox	20270102T041544Z-AgentJig-Herdr-to-ohreallymedia-Merged-AgentJiggy-Herdr-
 Outbox	20270102T042048Z-AgentJig-Herdr-to-ohreallymedia-Two-designs-for-the-Engineering-Manager-c033a256-756092	AgentJig.Herdr	ohreallymedia		request			2027-01-02T04:20:48Z	Two designs for the Engineering Manager: version hold (BL-005), idle question (BL-012)
 Outbox	20270102T050055Z-AgentJig-Herdr-to-ohreallymedia-Message-tree-copied-af230e0-c033a256-809090	AgentJig.Herdr	ohreallymedia		reply	20270102T045920Z-ohreallymedia-to-all-Copy-the-new-message-tree-the-two-handbooks-joined-b2f85ac2-803973	done	2027-01-02T05:00:55Z	Message tree copied (af230e0)
 Outbox	20270102T052617Z-AgentJig-Herdr-to-ohreallymedia-Built-and-passed-herdr-version-hold-BL-c033a256-843173	AgentJig.Herdr	ohreallymedia		info			2027-01-02T05:26:17Z	Built and passed: herdr version hold (BL-005), finished-and-unseen heading (BL-022)
+Outbox	20270102T054102Z-AgentJig-Herdr-to-ohreallymedia-asks-yes-is-listed-under-Waiting-on-Stewa-c033a256-859907	AgentJig.Herdr	ohreallymedia		reply	20270102T050015Z-ohreallymedia-to-AgentJig-Herdr-Panel-list-a-session-marked-asks-yes-und-b2f85ac2-806685	done	2027-01-02T05:41:02Z	asks=yes is listed under Waiting on Stewart (BL-023, panel 0.5.0)
