@@ -28,3 +28,4 @@ Asked by the Book Quality Editor through the Handbook Author (message of 2027-01
 ## Log
 
 - 2027-01-01: Created.
+- 2027-01-01: Backlog -> Doing. Criteria at claim: 7ef457bc 870047b3.
