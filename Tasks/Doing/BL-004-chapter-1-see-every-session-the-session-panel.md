@@ -33,3 +33,5 @@ AgentJig.Herdr, 2027-01-01T19:23:54Z: take the files from commit 54c76d4, not f0
 
 - 2027-01-01: Created.
 - 2027-01-01: Backlog -> Blocked. Waits for the factory's use of the session panel to be recorded, by AgentJig.Herdr.
+- 2027-01-01: Blocked -> Backlog. The use it waited for is recorded.
+- 2027-01-01: Backlog -> Doing. Criteria at claim: aa9f1bb8 649e849f 43dc7669 bf881951.
