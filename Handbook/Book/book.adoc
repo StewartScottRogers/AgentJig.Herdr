@@ -1,0 +1,15 @@
+// Copyright (c) 2027 Stewart Rogers. Prose CC BY-ND 4.0; example code Apache 2.0. See ../LICENSE.txt.
+// The spine. The title, author and imprint are set in identity.adoc and nowhere else in the book.
+include::identity.adoc[]
+:doctype: book
+:toc: left
+:sectnums:
+:data-uri:
+
+image::images/cover.svg[The cover of AgentJiggy: A Toolsmith's Handbook for herdr,600]
+
+{publisher}. {copyright-line} The prose is under CC BY-ND 4.0; the example code is under Apache 2.0. The Piggy drawing and the cover are all rights reserved.
+
+include::front-matter/preface.adoc[]
+
+include::chapters/01-see-every-session.adoc[]

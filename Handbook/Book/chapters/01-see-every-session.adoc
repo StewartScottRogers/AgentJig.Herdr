@@ -1,0 +1,305 @@
+// Copyright (c) 2027 Stewart Rogers. Prose CC BY-ND 4.0; example code Apache 2.0. See ../../LICENSE.txt.
+== See every session
+
+=== The need
+
+Many agent sessions run in herdr at once. The decisions that wait on a person sit in each repository's own task board.
+Finding what is waiting means opening each one. On 2027-01-01 there were 14 sessions.
+
+=== The tool
+
+A herdr plugin, `agentjig.session-panel`, that lists every session with its state, and what waits on Stewart, who owns
+these repositories. It asks herdr for `agent list` and `--version`, and reads the task files in each session's folder.
+It changes neither. The one thing it writes is a file of its own that counts its failures (see <<failures>>).
+
+It has been used for real work once. On 2027-01-01 at 19:22 the Engineering Manager, who runs the factory's tools, ran
+`panel.ps1` directly, not through herdr, to see which sessions were working. It listed 14 sessions and 4 things waiting.
+Nothing is released.
+
+Everything here was run on Windows 11 with herdr 0.9.5 and PowerShell 7.7.1, on the files of AgentJig.Herdr at commit
+`54c76d4`. In what follows, `<folder>` stands for the folder that holds `session-panel`.
+
+=== Build it from an empty folder
+
+Make a folder `session-panel` with a folder `tests` in it, and save these five files.
+
+.session-panel/herdr-plugin.toml: what herdr reads
+[source,toml]
+----
+include::../examples/session-panel/herdr-plugin.toml[]
+----
+
+The manifest declares one pane and one action. The action is there because a key binding can call an action, not a pane.
+
+.session-panel/open.ps1: the action
+[source,powershell]
+----
+include::../examples/session-panel/open.ps1[]
+----
+
+`panel.ps1` is the front door. It runs the real work in a separate process with a time limit. If that fails, it says the
+panel is off line and ends normally, so that herdr carries on. After three failures it stops trying until the tool or
+herdr changes, or its `failures` file is deleted (see <<failures>>).
+
+.session-panel/panel.ps1: the front door
+[source,powershell]
+----
+include::../examples/session-panel/panel.ps1[]
+----
+
+.session-panel/view.ps1: the list
+[source,powershell]
+----
+include::../examples/session-panel/view.ps1[]
+----
+
+.session-panel/tests/Test-SessionPanel.ps1: the proof against a pretend herdr
+[source,powershell]
+----
+include::../examples/session-panel/tests/Test-SessionPanel.ps1[]
+----
+
+=== Prove it
+
+Link the folder, and check that herdr lists it:
+
+[source,powershell]
+----
+herdr plugin link <folder>\session-panel
+herdr plugin list
+----
+
+`link` answers with JSON ending in `"type":"plugin_linked"`. Then:
+
+----
+1 plugin installed:
+- agentjig.session-panel (Session panel) enabled [local:<folder>\session-panel]
+----
+
+`list` also prints a line naming the plugin's settings folder, left out here and below.
+
+Open the panel:
+
+[source,powershell]
+----
+herdr plugin action invoke open --plugin agentjig.session-panel
+----
+
+The answer is JSON with `"type":"plugin_action_invoked"`, and a pane splits off. This is part of what it showed. The pane
+was narrow, so long lines wrapped.
+
+----
+Sessions: 14
+  working  w3:p3   claude   ohreallymed
+ia
+  done     w4:p1   claude   ScOWLy
+  done     w5:p1   claude   ScOWL
+...
+
+Waiting on Stewart: 3
+  task     ScOWL BL-009 (Backlog) Decid
+e whether a merge must wait for a Mac
+...
+
+Press any key to close.
+----
+
+To close it from another pane, give its pane id, which `herdr pane list` shows:
+
+[source,powershell]
+----
+herdr plugin pane close <pane-id>
+----
+
+Then run the test. It needs no herdr:
+
+[source,powershell]
+----
+pwsh -NoProfile -File <folder>\session-panel\tests\Test-SessionPanel.ps1
+----
+
+----
+Test-SessionPanel.ps1: 19 checks passed. Left in <temporary folder>
+----
+
+=== What counts as waiting
+
+A session that herdr reports as `blocked` counts. So does a task file assigned to Stewart in the `Tasks` folder of a
+session's folder. The panel looks for files named `BL-*.md` in `Tasks/Doing`, `Tasks/Blocked` and `Tasks/Backlog`, and
+reads the lines between the two `---` lines at the top. This is a whole sample, saved as
+`<folder>\demo\Tasks\Backlog\BL-001-choose-a-name.md`:
+
+[source,markdown]
+----
+---
+id: BL-001
+title: Choose a name
+assignee: Stewart
+---
+----
+
+To try it without real sessions, save this as `<folder>\pretend-herdr.cmd`. It answers the two questions the panel asks.
+Write your folder in it with each backslash doubled:
+
+[source,bat]
+----
+@echo off
+if "%~1"=="--version" (echo herdr 0.9.5) else (echo {"result":{"agents":[{"pane_id":"w1:p1","agent":"claude","agent_status":"idle","cwd":"<folder>\\demo"}]}})
+----
+
+Then, in a PowerShell window you close afterwards:
+
+[source,powershell]
+----
+$env:LOCALAPPDATA = '<folder>\local'
+$env:HERDR_BIN_PATH = '<folder>\pretend-herdr.cmd'
+pwsh -NoProfile -File <folder>\session-panel\panel.ps1
+----
+
+----
+Sessions: 1
+  idle     w1:p1   claude   demo
+
+Waiting on Stewart: 1
+  task     demo BL-001 (Backlog) Choose a name
+----
+
+The name is written into the code, not into a setting. To use your own, replace `Stewart` with it in this line of
+`view.ps1`, and in your task files. The headings will still say "Waiting on Stewart".
+
+[source,powershell]
+----
+if ($head -notmatch '(?m)^assignee:\s*Stewart\s*$') { continue }
+----
+
+[#failures]
+=== When it fails
+
+Each failure is counted in a file named `failures`. Run by hand, as here, it is
+`%LOCALAPPDATA%\darkfactory\session-panel\failures`. Run by herdr, it is in the state folder herdr gives the plugin. A
+success deletes the file. To see the count at work, save `@exit /b 3` as `<folder>\broken-herdr.cmd`, a herdr that
+always fails, and run the panel four times in the same window:
+
+[source,powershell]
+----
+$env:HERDR_BIN_PATH = '<folder>\broken-herdr.cmd'
+1..4 | ForEach-Object { pwsh -NoProfile -File <folder>\session-panel\panel.ps1 }
+----
+
+The first three runs say `'herdr agent list' ended with exit code 3.` The fourth says:
+
+----
+Session panel is off line: it failed three times and has stopped trying. Delete <folder>\local\darkfactory\session-panel\failures to try again.
+herdr works as normal.
+Update: git pull in the AgentJig.Herdr checkout. Turn off: herdr plugin disable agentjig.session-panel
+----
+
+Delete the file it names, point back at a herdr that answers, and it lists the session again:
+
+[source,powershell]
+----
+Remove-Item "$env:LOCALAPPDATA\darkfactory\session-panel\failures"
+$env:HERDR_BIN_PATH = '<folder>\pretend-herdr.cmd'
+pwsh -NoProfile -File <folder>\session-panel\panel.ps1
+----
+
+=== Keep it
+
+herdr does not copy a linked plugin: it runs the files where they are. Keep the folder somewhere permanent.
+
+The off-line message says to `git pull` in "the AgentJig.Herdr checkout". If you typed the files, you have no checkout:
+change your own files instead. To have one, clone it, and later pull it:
+
+[source,powershell]
+----
+git clone https://github.com/StewartScottRogers/AgentJig.Herdr.git
+git -C AgentJig.Herdr pull
+----
+
+Then move herdr to it:
+
+[source,powershell]
+----
+herdr plugin unlink agentjig.session-panel
+herdr plugin link <folder>\AgentJig.Herdr\session-panel
+herdr plugin list
+----
+
+A clone holds the newest version, which is not the one printed here.
+
+=== Turn it off
+
+herdr's own switch:
+
+[source,powershell]
+----
+herdr plugin disable agentjig.session-panel
+herdr plugin list
+herdr plugin action invoke open --plugin agentjig.session-panel
+----
+
+The list shows the plugin as `disabled`, and the action is refused:
+
+----
+{"error":{"code":"plugin_disabled","message":"plugin agentjig.session-panel is disabled"},"id":"cli:plugin"}
+----
+
+`herdr plugin enable agentjig.session-panel` turns it on again.
+
+There is also one switch outside herdr: an empty file `%LOCALAPPDATA%\darkfactory\tools-off`. It turns off *every* tool
+that reads it, not only this one. So try it as it was tried here, with `LOCALAPPDATA` pointing somewhere else for one
+PowerShell window, and close that window afterwards:
+
+[source,powershell]
+----
+$env:LOCALAPPDATA = '<folder>\local'
+New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\darkfactory"
+New-Item -ItemType File "$env:LOCALAPPDATA\darkfactory\tools-off" -Force
+pwsh -NoProfile -File <folder>\session-panel\panel.ps1
+----
+
+----
+Session panel is off line: every tool of ours is switched off. Delete <folder>\local\darkfactory\tools-off to switch them on.
+herdr works as normal.
+Update: git pull in the AgentJig.Herdr checkout. Turn off: herdr plugin disable agentjig.session-panel
+----
+
+Delete the file and run the panel again, and it lists the sessions:
+
+[source,powershell]
+----
+Remove-Item "$env:LOCALAPPDATA\darkfactory\tools-off"
+pwsh -NoProfile -File <folder>\session-panel\panel.ps1
+----
+
+=== Remove it
+
+[source,powershell]
+----
+herdr plugin unlink agentjig.session-panel
+herdr plugin list
+----
+
+----
+{"id":"cli:plugin","result":{"plugin_id":"agentjig.session-panel","removed":true,"type":"plugin_unlinked"}}
+No plugins installed.
+----
+
+The folder stays where it is, and so may a `failures` file. Delete them if you do not want them.
+
+=== What it does not do
+
+These are true of the files printed here, commit `54c76d4`:
+
+* The action opens the panel beside whichever pane has the focus, even one in another workspace, and takes the focus.
+* One session whose folder is on a missing drive takes the whole panel off line.
+* `open.ps1`, the action, has no time limit and no off-line message of its own.
+* A task is listed as waiting even while it still waits on another task.
+* A session started in a subfolder of a repository shows none of that repository's tasks.
+* A question asked in plain text at an idle prompt is not seen as waiting.
+* It has been tried with herdr 0.9.5 on Windows only. Installing it from GitHub and binding a key to it have not been
+  tried.
+
+Later on 2027-01-01, AgentJig.Herdr fixed the second, third, fourth and fifth of these, by commit `17b5d6b`, and its
+test passes with them. The newer version also raises a notification when a session starts waiting. That is not in this
+chapter: it has not been used for real work yet.

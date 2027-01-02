@@ -1,0 +1,43 @@
+# Publishes the live task board, https://stewartscottrogers.github.io/AgentJiggy.Herdr/. The page reads Tasks/
+# from GitHub in the viewer's browser; only the numbers of the chart are counted here.
+name: Board
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Count finished tasks
+        run: |
+          { grep -rhm1 -E '^completed: [0-9]{4}-[0-9]{2}-[0-9]{2}' Tasks/Done || true; } \
+            | awk '{ print substr($2, 1, 10) }' | sort | uniq -c \
+            | jq -Rnc '{schema: 1, days: ([inputs | capture("(?<count>[0-9]+) (?<day>\\S+)") | {(.day): (.count | tonumber)}] | add // {})}' \
+            > .github/board/site/completed.json
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .github/board/site
+
+      - id: deployment
+        uses: actions/deploy-pages@v5

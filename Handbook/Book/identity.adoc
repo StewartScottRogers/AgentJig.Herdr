@@ -1,0 +1,4 @@
+= AgentJiggy: A Toolsmith's Handbook for herdr
+Stewart Rogers
+:publisher: Oh Really Media
+:copyright-line: Copyright (c) 2027 Stewart Rogers.

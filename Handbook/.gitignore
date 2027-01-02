@@ -1,0 +1,10 @@
+.vs/
+[Bb]in/
+[Oo]bj/
+node_modules/
+__pycache__/
+*.log
+*.nupkg
+*.snupkg
+out/
+dist/

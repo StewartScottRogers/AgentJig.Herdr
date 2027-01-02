@@ -1,0 +1,9 @@
+// Copyright (c) 2027 Stewart Rogers. Prose CC BY-ND 4.0. See ../../LICENSE.txt.
+[preface]
+== Preface
+
+This handbook is about https://github.com/StewartScottRogers/AgentJig.Herdr[AgentJig.Herdr], a set of tools that extend
+https://herdr.dev/[herdr]. herdr is made by Herdr, Inc. and is licensed under Apache 2.0. This handbook is not theirs.
+
+Each chapter builds one tool. A chapter is written only after its tool has been used in earnest,
+and every example printed in it has been run.
