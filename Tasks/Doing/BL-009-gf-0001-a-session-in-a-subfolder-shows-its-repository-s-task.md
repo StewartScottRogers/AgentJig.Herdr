@@ -27,3 +27,4 @@ Gap/Findings/GF-0001.
 ## Log
 
 - 2027-01-01: Created.
+- 2027-01-01: Backlog -> Doing. Criteria at claim: d7a56e90.
