@@ -32,3 +32,23 @@ jobs:
       - name: Test the session panel
         shell: pwsh
         run: session-panel/tests/Test-SessionPanel.ps1
+
+  herdr:
+    name: herdr ${{ matrix.herdr }}
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # The current release and the two before it (Standards/Compatibility.md, points 4 and 6).
+        herdr: [v0.9.5, v0.9.4, v0.9.3]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Try the panel against this herdr
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: session-panel/tests/Test-Herdr.ps1 -Version ${{ matrix.herdr }}

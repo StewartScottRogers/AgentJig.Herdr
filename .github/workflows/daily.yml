@@ -1,0 +1,25 @@
+# Tries the panel against the newest herdr release every day (Standards/Compatibility.md, point 6).
+name: Newest herdr
+
+on:
+  schedule:
+    - cron: '41 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  newest:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Try the panel against the newest herdr
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: session-panel/tests/Test-Herdr.ps1 -Version latest

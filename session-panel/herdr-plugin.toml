@@ -1,7 +1,7 @@
 id = "agentjig.session-panel"
 name = "Session panel"
 version = "0.3.0"
-min_herdr_version = "0.9.5"
+min_herdr_version = "0.9.3"
 description = "Every agent session with its state, what waits on Stewart, and a notification when a session starts waiting."
 platforms = ["windows"]
 
