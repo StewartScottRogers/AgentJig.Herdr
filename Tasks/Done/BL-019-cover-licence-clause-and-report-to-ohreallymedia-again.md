@@ -1,5 +1,5 @@
 ---
-id: BL-006
+id: BL-019
 title: Cover licence clause, and report to ohreallymedia again
 priority: High
 assignee: Claude
@@ -8,7 +8,7 @@ touches: []
 created: 2027-01-01
 completed: 2027-01-01
 ---
-# BL-006: Cover licence clause, and report to ohreallymedia again
+# BL-019: Cover licence clause, and report to ohreallymedia again
 
 ## Goal
 
@@ -30,3 +30,4 @@ Two requests of 2027-01-01. Stewart on the covers' licence, as relayed: "Use wha
 - 2027-01-01: Created.
 - 2027-01-01: Backlog -> Doing. Criteria at claim: 08f3c2c1 a7877e1f.
 - 2027-01-01: Doing -> Done. THE MARK is in LICENSE.txt; ohreallymedia is the parent; the book builds.
+- 2027-01-01: BL-006 on the AgentJiggy.Herdr board, renumbered BL-019 in the merge (BL-013). Other IDs in the text above are that board's.

@@ -1,5 +1,5 @@
 ---
-id: BL-007
+id: BL-020
 title: Chapter 1: the Book Quality Editor's five findings
 priority: High
 assignee: Claude
@@ -8,7 +8,7 @@ touches: []
 created: 2027-01-01
 completed: 2027-01-01
 ---
-# BL-007: Chapter 1: the Book Quality Editor's five findings
+# BL-020: Chapter 1: the Book Quality Editor's five findings
 
 ## Goal
 
@@ -30,3 +30,4 @@ Message of 2027-01-02T02:46:53Z from the Chief of Staff, relaying the Book Quali
 - 2027-01-01: Created.
 - 2027-01-01: Backlog -> Doing. Criteria at claim: 922c6a9e 7717d1d1.
 - 2027-01-01: Doing -> Done. Five findings answered; new examples run on 54c76d4 files; the book builds.
+- 2027-01-01: BL-007 on the AgentJiggy.Herdr board, renumbered BL-020 in the merge (BL-013). Other IDs in the text above are that board's.

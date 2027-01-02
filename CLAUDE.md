@@ -1,10 +1,12 @@
 # AgentJig.Herdr
 
-**Purpose: tools that extend herdr.** It serves Stewart's dark factory first: what is built here is used there.
+**Purpose: tools that extend herdr, and the handbook about them** (`Handbook/`, A Toolsmith's Handbook for herdr).
+It serves Stewart's dark factory first: what is built here is used there.
 Public repository: never write a secret or personal data in it.
 
 ## Titles
-The main agent is the **AgentJig Software Engineer** and signs messages and reports with that title. A subagent signs with its own.
+The main agent is the **AgentJig Software Engineer** and signs messages and reports with that title. A subagent signs with its own;
+one that writes the handbook is the **AgentJiggy Handbook Author**.
 
 ## Who directs (Stewart, 2027-01-01)
 - **Stewart directs this repository from inside it.** Stewart's direction is taken here, in this session.
@@ -39,7 +41,7 @@ A finding waits for the Engineering Manager, not Stewart. Send findings to ohrea
 - An extension is tried here, then in ohreallymedia, then in one book repository, then in all of them.
 - Each has an off switch and a removal step, both tested before it moves on.
 - None loosens a permission, safety check or test gate without Stewart's yes. Third-party code is read before it is installed.
-- The handbook writes about a tool only after the factory has used it: tell AgentJiggy.Herdr when that happens.
+- A chapter is written only after the factory has used the tool, and every example printed has been run.
 
 ## Compatibility
 Every tool here that plugs into another program follows `Standards/Compatibility.md` in ohreallymedia: it may go off
@@ -55,6 +57,8 @@ line, never take its host down.
 A change goes to `master` only when these pass, here and in GitHub's `Check` workflow (`.github/workflows/check.yml`):
 - `pwsh .claude/skills/task-board/task-board.ps1 check`
 - `pwsh .claude/skills/task-board/Test-TaskBoard.ps1`
+- `python Handbook/Audit/audit.py`
+- the book builds with no warning (`Handbook/README.md`; the `Book` workflow)
 - the tests of what changed. A new test is added to the workflow with the code it tests.
 
 After a push, look at the run (`gh run watch`). A red run is fixed before anything else.

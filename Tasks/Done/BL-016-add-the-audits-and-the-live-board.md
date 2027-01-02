@@ -1,5 +1,5 @@
 ---
-id: BL-003
+id: BL-016
 title: Add the audits and the live board
 priority: Normal
 assignee: Claude
@@ -8,7 +8,7 @@ touches: []
 created: 2027-01-01
 completed: 2027-01-01
 ---
-# BL-003: Add the audits and the live board
+# BL-016: Add the audits and the live board
 
 ## Goal
 
@@ -32,3 +32,4 @@ The audit is the script Audit/audit.py. No agent writes Audit/Findings or Gap/Fi
 - 2027-01-01: Created.
 - 2027-01-01: Backlog -> Doing. Criteria at claim: b31a8df4 bf5798e1.
 - 2027-01-01: Doing -> Done. The live board renders the tasks; python Audit/audit.py passes here and in the Check workflow (47097b2).
+- 2027-01-01: BL-003 on the AgentJiggy.Herdr board, renumbered BL-016 in the merge (BL-013). Other IDs in the text above are that board's.

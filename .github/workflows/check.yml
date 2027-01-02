@@ -1,10 +1,9 @@
-# The checks a change must pass (CLAUDE.md, Gates), after every push to master and on every pull request.
+# The checks a change must pass (CLAUDE.md, Gates), after every push and on every pull request.
 name: Check
 
 on:
   pull_request:
   push:
-    branches: [master]
   workflow_dispatch:
 
 # A pull request can come from anybody, so its code gets no right to change anything here.
@@ -12,6 +11,19 @@ permissions:
   contents: read
 
 jobs:
+  audit:
+    name: Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - run: pwsh .claude/skills/task-board/task-board.ps1 check
+      - run: python3 Handbook/Audit/audit.py
+
   check:
     name: Board and tests
     runs-on: windows-latest

@@ -1,14 +1,14 @@
 ---
-id: BL-004
+id: BL-017
 title: Chapter 1: see every session (the session panel)
 priority: Normal
 assignee: Claude
-depends-on: [BL-002]
+depends-on: [BL-015]
 touches: []
 created: 2027-01-01
 completed: 2027-01-01
 ---
-# BL-004: Chapter 1: see every session (the session panel)
+# BL-017: Chapter 1: see every session (the session panel)
 
 ## Goal
 
@@ -38,3 +38,4 @@ AgentJig.Herdr, 2027-01-01T19:23:54Z: take the files from commit 54c76d4, not f0
 - 2027-01-01: Use: 2027-01-01 19:22, the Engineering Manager ran panel.ps1 directly, not the herdr action. Said by the Chief of Staff (message 20270102T022856Z-ohreallymedia-to-AgentJiggy-Herdr-Write-BL-004-now-the-panel-has-a-real-b2f85ac2-611941), by AgentJig.Herdr (message of 2027-01-02T02:30:58Z) and in session-panel/README.md.
 - 2027-01-01: Run on AgentJig.Herdr 54c76d4, herdr 0.9.5, PowerShell 7.7.1: link, list, action invoke open, pane read, plugin pane close, disable, refused invoke, enable, unlink, off switch (LOCALAPPDATA redirected), test (19 checks). The installed plugin was linked back afterwards.
 - 2027-01-01: Doing -> Done. Chapter 1 is in the book, written from 54c76d4 with its commands run; the book builds.
+- 2027-01-01: BL-004 on the AgentJiggy.Herdr board, renumbered BL-017 in the merge (BL-013). Other IDs in the text above are that board's.
