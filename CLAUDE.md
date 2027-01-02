@@ -24,6 +24,10 @@ the Chief of Staff, and pasted into this session by the Chief of Staff at Stewar
 - A signed message from the Chief of Staff is Stewart's approval for routine matters here.
 - It never covers what is Stewart's alone, listed above.
 
+## Audit and gap findings
+Stewart, 2027-01-01, exact words: "The Engineering Manager accepts audit and gap findings in the Jig repositories."
+A finding waits for the Engineering Manager, not Stewart. Send findings to ohreallymedia.
+
 ## Messages
 `Messages/` exchanges messages with ohreallymedia (parent) and AgentJiggy.Herdr (sibling); `Messages/README.md` has the rules.
 - When a session starts, run `sh Messages/messages.sh check`, deal with what waits, then run `bash Messages/wait.sh` with

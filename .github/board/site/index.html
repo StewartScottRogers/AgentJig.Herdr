@@ -580,7 +580,7 @@ const findingKinds = [
   { tab: 'gaps', label: 'Gaps', folder: 'Gap/Findings', file: /^Gap\/Findings\/(GF-\d+)(?:-(.*))?\.md$/ },
 ];
 // 'recheck' is not written in a finding: it is an accepted one whose tasks are all done.
-const findingColumns = [['proposed', 'Waiting for Stewart'], ['accepted', 'Approved'], ['recheck', 'Fixed, awaiting a new check'], ['deferred', 'Deferred'], ['blocked', 'Blocked']];
+const findingColumns = [['proposed', 'Waiting for the Engineering Manager'], ['accepted', 'Approved'], ['recheck', 'Fixed, awaiting a new check'], ['deferred', 'Deferred'], ['blocked', 'Blocked']];
 const findingFolds = [['rejected', 'Rejected'], ['closed', 'Closed'], ['other', 'Unreadable or unknown status']];
 const rawBase = resolveOverride('raw', `https://raw.githubusercontent.com/${repo}/${encodeURIComponent(branch)}/`);
 // The texts already read, by the hash of the file, so that only a changed one is read again.
@@ -655,7 +655,7 @@ function renderFindings(kind, findings) {
   const withStatus = status => findings.filter(finding => finding.status === status);
   document.getElementById(`tab-${kind.tab}`).textContent = findings.length ? `${kind.label} (${withStatus('proposed').length})` : kind.label;
   panel.querySelector('.note').textContent = findings.length
-    ? `${findings.length} ${findings.length === 1 ? 'finding' : 'findings'} from ${kind.folder}. The number on the tab counts those that wait for Stewart.`
+    ? `${findings.length} ${findings.length === 1 ? 'finding' : 'findings'} from ${kind.folder}. The number on the tab counts those that wait for the Engineering Manager.`
     : `No findings yet. Each file in ${kind.folder} becomes a card here.`;
   panel.querySelector('.findings').replaceChildren(...findingColumns.map(([status, label]) => {
     const cards = withStatus(status);
