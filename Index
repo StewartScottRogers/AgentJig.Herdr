@@ -79,6 +79,7 @@ Handled	20270102T030157Z-AgentJiggy-Herdr-to-AgentJig-Herdr-Session-panel-the-Bo
 Handled	20270102T033251Z-ohreallymedia-to-AgentJig-Herdr-Merge-AgentJiggy-Herdr-into-this-reposito-b2f85ac2-703659	c033a256	1798863344
 Handled	20270102T033502Z-ohreallymedia-to-AgentJig-Herdr-Merge-AgentJiggy-Herdr-is-done-its-note-b2f85ac2-708150	c033a256	1798863351
 Handled	20270102T034314Z-ohreallymedia-to-AgentJig-Herdr-The-merge-comes-before-BL-005-b2f85ac2-720413	c033a256	1798861965
+Handled	20270102T045920Z-ohreallymedia-to-all-Copy-the-new-message-tree-the-two-handbooks-joined-b2f85ac2-803973	c033a256	1798866055
 Outbox	20270101T173241Z-AgentJig-Herdr-to-ohreallymedia-AgentJig-Herdr-is-running-c033a256-610309	AgentJig.Herdr	ohreallymedia		info			2027-01-01T17:32:41Z	AgentJig.Herdr is running
 Outbox	20270101T180356Z-AgentJig-Herdr-to-ohreallymedia-AgentJig-Herdr-is-closed-for-the-day-c033a256-640075	AgentJig.Herdr	ohreallymedia		info			2027-01-01T18:03:56Z	AgentJig.Herdr is closed for the day
 Outbox	20270101T185541Z-AgentJig-Herdr-to-AgentJiggy-Herdr-First-herdr-extension-the-session-pan-c033a256-24170	AgentJig.Herdr	AgentJiggy.Herdr		info			2027-01-01T18:55:41Z	First herdr extension: the session panel (BL-002), please wait for the done notice
@@ -102,3 +103,4 @@ Outbox	20270102T034202Z-AgentJig-Herdr-to-ohreallymedia-AgentJig-Herdr-notificat
 Outbox	20270102T035244Z-AgentJig-Herdr-to-ohreallymedia-Merge-started-and-pushed-runs-queued-c033a256-730643	AgentJig.Herdr	ohreallymedia		reply	20270102T034314Z-ohreallymedia-to-AgentJig-Herdr-The-merge-comes-before-BL-005-b2f85ac2-720413	done	2027-01-02T03:52:44Z	Merge started and pushed; runs queued
 Outbox	20270102T041544Z-AgentJig-Herdr-to-ohreallymedia-Merged-AgentJiggy-Herdr-is-Handbook-al-c033a256-750303	AgentJig.Herdr	ohreallymedia		reply	20270102T033251Z-ohreallymedia-to-AgentJig-Herdr-Merge-AgentJiggy-Herdr-into-this-reposito-b2f85ac2-703659	done	2027-01-02T04:15:44Z	Merged: AgentJiggy.Herdr is Handbook/, all runs passed
 Outbox	20270102T042048Z-AgentJig-Herdr-to-ohreallymedia-Two-designs-for-the-Engineering-Manager-c033a256-756092	AgentJig.Herdr	ohreallymedia		request			2027-01-02T04:20:48Z	Two designs for the Engineering Manager: version hold (BL-005), idle question (BL-012)
+Outbox	20270102T050055Z-AgentJig-Herdr-to-ohreallymedia-Message-tree-copied-af230e0-c033a256-809090	AgentJig.Herdr	ohreallymedia		reply	20270102T045920Z-ohreallymedia-to-all-Copy-the-new-message-tree-the-two-handbooks-joined-b2f85ac2-803973	done	2027-01-02T05:00:55Z	Message tree copied (af230e0)
