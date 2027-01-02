@@ -1,9 +1,9 @@
 ---
 title: The panel is proved on one herdr version, with no daily run
-status: proposed
+status: accepted
 area: tests
 severity: Low
-tasks:
+tasks: BL-011
 ---
 
 Point 4 of the compatibility standard asks for the current herdr release and the two before it; point 6 for tests on all

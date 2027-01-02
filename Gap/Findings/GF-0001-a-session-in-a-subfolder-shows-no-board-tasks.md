@@ -1,9 +1,9 @@
 ---
 title: A session started in a subfolder shows none of its repository's tasks
-status: proposed
+status: accepted
 area: code
 severity: Medium
-tasks:
+tasks: BL-009
 ---
 
 A session's `cwd` is `demo\src`, and `demo\Tasks` holds a task assigned to Stewart.

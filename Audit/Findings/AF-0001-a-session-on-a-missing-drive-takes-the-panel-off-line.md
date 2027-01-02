@@ -1,9 +1,9 @@
 ---
 title: A session whose folder is on a missing drive takes the whole panel off line
-status: proposed
+status: accepted
 area: code
 severity: Medium
-tasks:
+tasks: BL-007
 ---
 
 `agent list` answers with one session whose `cwd` is `Q:\gone`, on a computer with no drive Q.

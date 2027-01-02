@@ -1,9 +1,9 @@
 ---
 title: A task is listed as waiting on Stewart while it still waits on another task
-status: proposed
+status: accepted
 area: code
 severity: Low
-tasks:
+tasks: BL-010
 ---
 
 A repository's Backlog holds `BL-001`, `assignee: Stewart`, `depends-on: [BL-002]`, and `BL-002` is not done.

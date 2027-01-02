@@ -1,9 +1,9 @@
 ---
 title: A question asked in plain text at an idle prompt is not seen as waiting
-status: proposed
+status: accepted
 area: code
 severity: Medium
-tasks:
+tasks: BL-012
 ---
 
 A session that herdr reports as `idle` adds nothing under "Waiting on Stewart", whatever is on its screen.

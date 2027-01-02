@@ -1,9 +1,9 @@
 ---
 title: The "open" action has no time limit and no off-line answer
-status: proposed
+status: accepted
 area: code
 severity: Medium
-tasks:
+tasks: BL-008
 ---
 
 `session-panel/open.ps1` was run with a pretend herdr that takes 40 seconds to answer.
