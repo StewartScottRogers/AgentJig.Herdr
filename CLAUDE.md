@@ -31,7 +31,7 @@ Stewart, 2027-01-01, exact words: "The Engineering Manager accepts audit and gap
 A finding waits for the Engineering Manager, not Stewart. Send findings to ohreallymedia.
 
 ## Messages
-`Messages/` exchanges messages with ohreallymedia (parent) and AgentJiggy.Herdr (sibling); `Messages/README.md` has the rules.
+`Messages/` exchanges messages with ohreallymedia (parent); `Messages/README.md` has the rules.
 - When a session starts, run `sh Messages/messages.sh check`, deal with what waits, then run `bash Messages/wait.sh` with
   the Bash tool in the background. When it ends, start it again first, then handle the message.
 - As a backstop, schedule with CronCreate at `17,47 * * * *`: run `check`, and start `wait.sh` if it is not running.

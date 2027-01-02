@@ -6,4 +6,3 @@
 |---|---|---|---|---|
 | self | AgentJig.Herdr | master | https://github.com/StewartScottRogers/AgentJig.Herdr.git |  |
 | parent | ohreallymedia | main | https://github.com/StewartScottRogers/ohreallymedia.git |  |
-| sibling | AgentJiggy.Herdr | master | https://github.com/StewartScottRogers/AgentJiggy.Herdr.git |  |
