@@ -50,9 +50,9 @@ try {
     $made = $raw | ConvertFrom-Json
     $pane = $made.result.root_pane.pane_id
     Start-Sleep 5
-    "report working: $(& $herdr pane report-agent $pane --source agentjig-test --agent testagent --state working 2>&1)"
+    "report working: $(& $herdr pane report-agent $pane --source agentjig-test --agent claude --state working 2>&1)"
     Start-Sleep 3
-    "report blocked: $(& $herdr pane report-agent $pane --source agentjig-test --agent testagent --state blocked 2>&1)"
+    "report blocked: $(& $herdr pane report-agent $pane --source agentjig-test --agent claude --state blocked 2>&1)"
     Start-Sleep 10
     "agent list: $(& $herdr agent list 2>&1)"
     "pane list: $(& $herdr pane list 2>&1)"
