@@ -138,6 +138,14 @@ $count = Get-Notices
 $null = Send-Status 'blocked'
 Assert 'the switch for all our tools turns the notification off' ((Get-Notices) -eq $count) (Get-Content $calls)
 
+Remove-Item "$place/local/darkfactory/tools-off"
+Reset-Panel
+$drive = [char[]](90..68) | Where-Object { -not (Test-Path "$($_):\") } | Select-Object -First 1
+$env:FAKE_CWD = "$($drive):\gone"
+$out = Invoke-Panel 'ok'
+Assert 'a folder on a missing drive is named, and the sessions still listed' ($out -match 'Sessions: 2' -and $out -match 'unread .*gone could not be read' -and $out -notmatch 'off line') $out
+$env:FAKE_CWD = $demo
+
 $env:LOCALAPPDATA = $null
 $env:USERPROFILE = "$place/home"
 New-Item -ItemType Directory -Force "$place/home/.local/share/darkfactory" | Out-Null

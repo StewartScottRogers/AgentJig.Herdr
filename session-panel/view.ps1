@@ -42,6 +42,7 @@ try {
             "session  $(Format-Plain $agent.pane_id) in $(Format-Plain $agent.cwd) is blocked on a question or an approval"
         }
         foreach ($cwd in $agents.cwd | Where-Object { $_ } | Sort-Object -Unique) {
+          try {
             foreach ($column in 'Doing', 'Blocked', 'Backlog') {
                 $dir = Join-Path $cwd "Tasks/$column"
                 if (-not (Test-Path -LiteralPath $dir)) { continue }
@@ -56,6 +57,8 @@ try {
                     "task     $(Format-Plain (Split-Path $cwd -Leaf)) $(Format-Plain $id) ($column) $(Format-Plain $title)"
                 }
             }
+          }
+          catch { "unread   $(Format-Plain $cwd) could not be read" }
         }
     )
     ''
