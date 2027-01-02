@@ -27,3 +27,4 @@ Gap/Findings/GF-0002. Accepted for a design only, after the others; nothing read
 ## Log
 
 - 2027-01-01: Created.
+- 2027-01-01: Backlog -> Doing. Criteria at claim: 829e167f.

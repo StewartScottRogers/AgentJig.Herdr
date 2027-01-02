@@ -25,6 +25,9 @@ Item 4 of the Engineering Manager's order of work (AgentJig Plan/order-of-work.m
 
 ## Notes
 
+Design: Design/version-hold.md.
+
 ## Log
 
 - 2027-01-01: Created.
+- 2027-01-01: Backlog -> Blocked. Design/version-hold.md sent; the Engineering Manager can answer its two questions.
