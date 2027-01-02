@@ -17,7 +17,12 @@ Waiting on Stewart: 2
 ## The notification
 
 When a session becomes `blocked`, the plugin asks herdr to show "A session is waiting" with the agent and pane, once for
-each wait. herdr already plays its own sound; this adds no sound. herdr runs the hook on every status change, which
+each wait. herdr already plays its own sound; this adds no sound.
+
+**herdr may not show it.** herdr's pop-ups are a setting, `[ui.toast] delivery`, whose default is `"off"`. With default
+settings on a GitHub runner herdr 0.9.3 to 0.9.5 answered `disabled`. On the factory's computer herdr 0.9.5 answered
+`shown` with no such setting; why is not established, and nobody has confirmed seeing it. If you see none, set
+`delivery` to `"herdr"` or `"system"` in herdr's `config.toml`. herdr runs the hook on every status change, which
 starts two short `pwsh` processes each time. Turn only the notification off with the file
 `%LOCALAPPDATA%\darkfactory\session-panel-notify-off`. Disabling or unlinking the plugin removes it too.
 
