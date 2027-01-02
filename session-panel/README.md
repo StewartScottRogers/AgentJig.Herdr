@@ -32,7 +32,7 @@ session running is not looked at. Panes without an agent are not listed.
 
 ## Using it
 
-Needs herdr on Windows and PowerShell 7 (`pwsh`). From the root of a checkout of this repository:
+Needs herdr 0.9.3 or later on Windows and PowerShell 7 (`pwsh`). From the root of a checkout of this repository:
 
 ```
 herdr plugin link "<full path of the checkout>\session-panel"
@@ -80,5 +80,9 @@ Each use for real work, not a test: the date and who.
 | 0.2.0 linked; a spare pane reported `blocked` twice (`pane report-agent`) | One hook run said `Told:`; `notification show` answered `shown`. Nobody watched the screen |
 | The same with the `notify-off` file, with the plugin disabled, and unlinked | No notice; no hook ran when disabled |
 
-Not tried: other versions of herdr (the compatibility standard asks for the two before the current one), Linux and
+`tests/Test-Herdr.ps1` passed on GitHub against herdr 0.9.3, 0.9.4 and 0.9.5 (a headless server, no screen): link, the
+panel listing a blocked pane and a task, one notification hook run, the open action, disable and unlink. Every push runs
+it, and `daily.yml` runs it on the newest release each day.
+
+Not tried: Linux and
 macOS, `herdr plugin install` from GitHub, and a key bound to the action. Nothing is released.

@@ -76,7 +76,7 @@ Assert 'the task files are unchanged' ((Get-Board) -eq $before) (Get-Board)
 $out = Invoke-Panel 'empty'
 Assert 'no sessions is not a fault' ($out -match 'Sessions: 0' -and $out -match 'Waiting on Stewart: 0') $out
 $out = Invoke-Panel 'newer'
-Assert 'a newer herdr that passes keeps working, with a note' ($out -match 'Note: tested on herdr 0\.9\.5; this is 0\.10\.0' -and $out -match 'Sessions: 2') $out
+Assert 'a newer herdr that passes keeps working, with a note' ($out -match 'Note: tested on herdr 0\.9\.3 to 0\.9\.5; this is 0\.10\.0' -and $out -match 'Sessions: 2') $out
 
 foreach ($fault in @(
         @{ mode = 'garbage'; says = 'did not answer in JSON' }

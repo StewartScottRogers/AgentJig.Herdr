@@ -2,7 +2,8 @@
 # "agent list" and "--version", and reads the task files in each session's folder. panel.ps1 runs it.
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
-$tested = [version] '0.9.5'
+$oldest = [version] '0.9.3'
+$newest = [version] '0.9.5'
 $herdr = if ($env:HERDR_BIN_PATH) { $env:HERDR_BIN_PATH } else { 'herdr' }
 
 # Names and titles come from other programs and files: no control characters reach the terminal.
@@ -26,8 +27,8 @@ try {
     }
 
     $number = $version -replace '[^0-9.].*$', ''
-    if ($number -as [version] -and [version] $number -ne $tested) {
-        "Note: tested on herdr $tested; this is $version."
+    if ($number -as [version] -and ([version] $number -lt $oldest -or [version] $number -gt $newest)) {
+        "Note: tested on herdr $oldest to $newest; this is $version."
     }
 
     "Sessions: $($agents.Count)"
