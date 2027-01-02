@@ -12,6 +12,8 @@ Yes needs all of:
 It reads GitHub's public pages without signing in, each call with a 10 second limit. Offline, rate limited, an odd
 reply or no such run: no.
 
+Each answer is also appended, with its time, to `%LOCALAPPDATA%\darkfactory\version-hold.log`.
+
 ## What it does not do
 
 - It does not protect this computer until every start script on it asks: herdr is installed once for all of them.

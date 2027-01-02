@@ -14,8 +14,19 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
 $local = if ($env:LOCALAPPDATA) { $env:LOCALAPPDATA } else { Join-Path $HOME '.local/share' }
+# Says the answer, and keeps it: the start window scrolls away. A log that cannot be written changes nothing.
+function Write-Answer([string] $Text) {
+    Write-Host "      $Text"
+    try {
+        $folder = [IO.Path]::Combine($local, 'darkfactory')
+        [IO.Directory]::CreateDirectory($folder) | Out-Null
+        Add-Content -LiteralPath ([IO.Path]::Combine($folder, 'version-hold.log')) -Value "$(Get-Date -Format s) $Text"
+    }
+    catch { Write-Verbose 'The log could not be written.' }
+}
+
 if (Test-Path -LiteralPath ([IO.Path]::Combine($local, 'darkfactory', 'tools-off'))) {
-    Write-Host '      version hold is switched off (darkfactory\tools-off): updating as usual.'
+    Write-Answer 'version hold is switched off (darkfactory\tools-off): updating as usual.'
     exit 0
 }
 
@@ -50,10 +61,10 @@ try {
     if (-not $run) { throw "no daily run has tried herdr $version yet." }
     if ($run.conclusion -ne 'success') { throw "herdr $version did not pass the daily run." }
 
-    Write-Host "      herdr $version passed the daily run: updating."
+    Write-Answer "herdr $version passed the daily run: updating."
     exit 0
 }
 catch {
-    Write-Host "      not updating herdr: $($_.Exception.Message -replace '\p{C}', ' ')"
+    Write-Answer "not updating herdr: $($_.Exception.Message -replace '\p{C}', ' ')"
     exit 1
 }

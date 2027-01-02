@@ -46,6 +46,10 @@ $env:FAKE_CHANNEL = 'stable'
 Set-Content "$env:LOCALAPPDATA\darkfactory\tools-off" ''
 Assert 'tools-off: update as before' 0 'switched off' @() -Fetch { throw 'must not be read' }
 
+$log = @(Get-Content "$env:LOCALAPPDATA\darkfactory\version-hold.log")
+if ($log.Count -ne $script:passed -or $log[0] -notmatch '^\d{4}-\d\d-\d\dT[\d:]{8} herdr 0\.9\.6 passed') { throw "FAILED: each answer is logged with its time. Got: $log" }
+$script:passed++
+
 $start = Get-Content (Join-Path $PSScriptRoot '..\..\hrdrClaudeNative.cmd') -Raw
 if ($start -notmatch '(?s)may-update-herdr\.ps1" -Herdr "%HERDR%"\r?\nif errorlevel 1 goto :herdr_updated\r?\n.*?"%HERDR%" update') {
     throw 'FAILED: the start script does not ask before it updates herdr.'
