@@ -2,7 +2,7 @@
 id: BL-006
 title: Confirm here that the Chief of Staff approves routine matters
 priority: Normal
-assignee: Stewart
+assignee: Claude
 depends-on: []
 touches: []
 created: 2027-01-01
@@ -27,3 +27,5 @@ The Chief of Staff sent (2027-01-02 UTC) Stewart's words, typed to it on 2027-01
 ## Log
 
 - 2027-01-01: Created.
+- 2027-01-01: Stewart's answer arrived in this session, so recording it is Claude's work: assignee Stewart -> Claude.
+- 2027-01-01: Backlog -> Doing. Criteria at claim: 652f77fe.
