@@ -45,12 +45,17 @@ try {
     Assert 'the server starts' $up (Get-Content "$place/server.err")
     $out = "$(& $herdr plugin link $plugin 2>&1)"
     Assert 'the plugin links' ($out -match '"plugin_linked"' -and $out -notmatch 'unknown event') $out
-    $made = & $herdr workspace create --cwd $demo | Out-String | ConvertFrom-Json
+    $raw = "$(& $herdr workspace create --cwd $demo 2>&1)"
+    "workspace create: $raw"
+    $made = $raw | ConvertFrom-Json
     $pane = $made.result.root_pane.pane_id
-    & $herdr pane report-agent $pane --source agentjig-test --agent testagent --state working | Out-Null
+    Start-Sleep 5
+    "report working: $(& $herdr pane report-agent $pane --source agentjig-test --agent testagent --state working 2>&1)"
     Start-Sleep 3
-    & $herdr pane report-agent $pane --source agentjig-test --agent testagent --state blocked | Out-Null
+    "report blocked: $(& $herdr pane report-agent $pane --source agentjig-test --agent testagent --state blocked 2>&1)"
     Start-Sleep 10
+    "agent list: $(& $herdr agent list 2>&1)"
+    "pane list: $(& $herdr pane list 2>&1)"
 
     $out = (pwsh -NoProfile -File "$plugin/panel.ps1") -join "`n"
     Assert 'the panel lists the blocked session' ($out -match "blocked\s+$pane") $out
