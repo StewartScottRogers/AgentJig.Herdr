@@ -27,3 +27,4 @@ Audit/Findings/AF-0001.
 ## Log
 
 - 2027-01-01: Created.
+- 2027-01-01: Backlog -> Doing. Criteria at claim: 1028a87a.
