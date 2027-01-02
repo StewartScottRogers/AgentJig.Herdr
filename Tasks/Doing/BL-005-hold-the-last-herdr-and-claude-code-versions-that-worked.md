@@ -31,3 +31,4 @@ Design: Design/version-hold.md.
 
 - 2027-01-01: Created.
 - 2027-01-01: Backlog -> Blocked. Design/version-hold.md sent; the Engineering Manager can answer its two questions.
+- 2027-01-01: Blocked -> Doing. Engineering Manager accepted the design for herdr, with changes (2027-01-02T04:22:58Z). Criteria at claim: cc25d04a e4fa7156.
