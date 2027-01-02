@@ -4,5 +4,5 @@
 
 This handbook is about AgentJig.Herdr, a set of tools that extend herdr.
 
-It has no chapters yet. A chapter is written only after its tool has been used in earnest,
+Each chapter builds one tool. A chapter is written only after its tool has been used in earnest,
 and every example printed in it has been run.

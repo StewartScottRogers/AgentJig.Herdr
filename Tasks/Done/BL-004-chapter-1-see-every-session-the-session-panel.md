@@ -6,7 +6,7 @@ assignee: Claude
 depends-on: [BL-002]
 touches: []
 created: 2027-01-01
-completed:
+completed: 2027-01-01
 ---
 # BL-004: Chapter 1: see every session (the session panel)
 
@@ -20,10 +20,10 @@ Start from AgentJig.Herdr's session-panel/ and its message of 2027-01-01T19:11:0
 
 ## Acceptance criteria
 
-- [ ] The log records that the factory has used the panel, with the date and who said so.
-- [ ] Every command printed in the chapter was run, and the log names the commit and herdr version.
-- [ ] The chapter shows the off switch, the removal step and the off-line behaviour.
-- [ ] The book build passes with the chapter in it.
+- [x] The log records that the factory has used the panel, with the date and who said so.
+- [x] Every command printed in the chapter was run, and the log names the commit and herdr version.
+- [x] The chapter shows the off switch, the removal step and the off-line behaviour.
+- [x] The book build passes with the chapter in it.
 
 ## Notes
 
@@ -35,3 +35,6 @@ AgentJig.Herdr, 2027-01-01T19:23:54Z: take the files from commit 54c76d4, not f0
 - 2027-01-01: Backlog -> Blocked. Waits for the factory's use of the session panel to be recorded, by AgentJig.Herdr.
 - 2027-01-01: Blocked -> Backlog. The use it waited for is recorded.
 - 2027-01-01: Backlog -> Doing. Criteria at claim: aa9f1bb8 649e849f 43dc7669 bf881951.
+- 2027-01-01: Use: 2027-01-01 19:22, the Engineering Manager ran panel.ps1 directly, not the herdr action. Said by the Chief of Staff (message 20270102T022856Z-ohreallymedia-to-AgentJiggy-Herdr-Write-BL-004-now-the-panel-has-a-real-b2f85ac2-611941), by AgentJig.Herdr (message of 2027-01-02T02:30:58Z) and in session-panel/README.md.
+- 2027-01-01: Run on AgentJig.Herdr 54c76d4, herdr 0.9.5, PowerShell 7.7.1: link, list, action invoke open, pane read, plugin pane close, disable, refused invoke, enable, unlink, off switch (LOCALAPPDATA redirected), test (19 checks). The installed plugin was linked back afterwards.
+- 2027-01-01: Doing -> Done. Chapter 1 is in the book, written from 54c76d4 with its commands run; the book builds.
